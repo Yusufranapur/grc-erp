@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>G&amp;R Enterprise</title>
+  <script>
+    /* Flash-guard: if a session already exists, hide the sign-in overlay BEFORE first paint so a page reload
+       or deep-link never flashes the login screen. app.js then restores the session and reveals the app —
+       or, if the restore genuinely fails, calls showLogin() which removes this guard and shows the form. */
+    try {
+      if (localStorage.getItem('grc.token') || localStorage.getItem('grc.sess') || localStorage.getItem('grc.refresh')) {
+        var s = document.createElement('style');
+        s.id = 'grc-resume-guard';
+        s.textContent = '#login-overlay{display:none!important}';
+        document.head.appendChild(s);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="icon" type="image/png" sizes="64x64" href="/images/brand/favicon.png?v=1" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png?v=1" />
+  <link rel="apple-touch-icon" href="/images/brand/GR-icon-color.png" />
+
+  <!-- Omah theme (imports fonts + most icon sets) -->
+  <link href="/Omah/vendor/bootstrap-select/dist/css/bootstrap-select.min.css" rel="stylesheet" />
+  <link href="/Omah/icons/flaticon/flaticon.css" rel="stylesheet" />
+  <link href="/Omah/icons/flaticon-1/font/flaticon-1.css" rel="stylesheet" />
+  <link href="/Omah/css/style.css" rel="stylesheet" />
+  <!-- GRC overrides -->
+  <link href="/css/app.css?v=31" rel="stylesheet" />
+  <link href="/css/rtl.css?v=22" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ════════════ LOGIN OVERLAY (Omah auth style) ════════════ -->
+  <div id="login-overlay" class="grc-login-overlay">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-7">
+          <!-- ── Sign in ── -->
+          <div class="card mb-0 h-auto" id="login-card">
+            <div class="card-body">
+              <div class="text-center mb-4">
+                <img src="/images/brand/GR-logo-vertical-color.png" alt="G&amp;R Enterprise" class="grc-login-logo" />
+              </div>
+              <h4 class="text-center mb-4">Sign in to your account</h4>
+              <form id="login-form" autocomplete="on">
+                <div class="form-group mb-4">
+                  <label class="form-label">Username</label>
+                  <input type="text" id="login-user" class="form-control" placeholder="Enter username" autocomplete="username" />
+                </div>
+                <div class="form-group mb-2">
+                  <label class="form-label">Password</label>
+                  <div class="position-relative">
+                    <input type="password" id="login-pass" class="form-control" placeholder="Enter password" autocomplete="current-password" />
+                    <span class="show-pass eye"><i class="fa fa-eye-slash"></i><i class="fa fa-eye"></i></span>
+                  </div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <label id="login-remember-wrap" class="align-items-center m-0" style="gap:6px;cursor:pointer;font-size:13px;display:none;">
+                    <input type="checkbox" id="login-remember" class="form-check-input m-0" />
+                    <span id="login-remember-label">Remember me (7 days)</span>
+                  </label>
+                  <a href="javascript:void(0);" id="forgot-link" class="text-primary ms-auto" style="font-size:13px;">Forgot password?</a>
+                </div>
+                <div id="login-turnstile" class="mb-3" style="display:none; justify-content:center;"></div>
+                <div id="login-error" class="alert alert-danger py-2 px-3 mb-3" style="display:none"></div>
+                <div class="text-center">
+                  <button type="submit" id="login-btn" class="btn btn-primary btn-block">Sign In</button>
+                </div>
+              </form>
+              <div id="ms-login-wrap" class="mt-3" style="display:none">
+                <div class="text-center text-muted mb-2" style="font-size:12px;position:relative">
+                  <span style="background:#fff;padding:0 10px;position:relative;z-index:1">or</span>
+                  <span style="position:absolute;left:0;right:0;top:50%;border-top:1px solid #e6e8f0;z-index:0"></span>
+                </div>
+                <button type="button" id="ms-login-btn" class="btn btn-outline-primary btn-block d-flex align-items-center justify-content-center" style="gap:8px">
+                  <svg width="16" height="16" viewBox="0 0 21 21" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>
+                  <span>Sign in with Microsoft</span>
+                </button>
+              </div>
+              <div class="grc-login-lang">
+                <span class="text-muted me-2">Language</span>
+                <span class="grc-lang-switch">
+                  <button type="button" class="btn btn-outline-primary" onclick="GRC.setLang('en')">English</button>
+                  <button type="button" class="btn btn-outline-primary" onclick="GRC.setLang('ar')">العربية</button>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Login verification code (email OTP) ── -->
+          <div class="card mb-0 h-auto" id="otp-card" style="display:none;">
+            <div class="card-body">
+              <div class="text-center mb-4">
+                <img src="/images/brand/GR-logo-vertical-color.png" alt="G&amp;R Enterprise" class="grc-login-logo" />
+              </div>
+              <h4 class="text-center mb-1">Check your email</h4>
+              <p class="text-center text-muted mb-1" style="font-size:13.5px;">We sent a verification code to</p>
+              <p class="text-center mb-3" style="font-size:14px;"><b id="otp-email">your email</b></p>
+              <form id="otp-form" autocomplete="off">
+                <div class="form-group mb-3">
+                  <label class="form-label">Verification code</label>
+                  <input type="text" id="otp-code" class="form-control text-center" inputmode="numeric" autocomplete="one-time-code"
+                         maxlength="8" placeholder="••••••" style="font-size:24px;letter-spacing:10px;font-weight:700;" />
+                </div>
+                <div id="otp-error" class="alert alert-danger py-2 px-3 mb-3" style="display:none"></div>
+                <div id="otp-info" class="alert alert-success py-2 px-3 mb-3" style="display:none"></div>
+                <div class="text-center">
+                  <button type="submit" id="otp-btn" class="btn btn-primary btn-block">Verify &amp; sign in</button>
+                </div>
+              </form>
+              <div class="d-flex justify-content-between align-items-center mt-3" style="font-size:13px;">
+                <a href="javascript:void(0);" id="otp-resend" class="text-primary">Resend code</a>
+                <a href="javascript:void(0);" id="otp-back" class="text-primary">← Back to sign in</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Forgot password ── -->
+          <div class="card mb-0 h-auto" id="forgot-card" style="display:none;">
+            <div class="card-body">
+              <div class="text-center mb-4">
+                <img src="/images/brand/GR-logo-vertical-color.png" alt="G&amp;R Enterprise" class="grc-login-logo" />
+              </div>
+              <h4 class="text-center mb-1">Forgot your password?</h4>
+              <p class="text-center text-muted mb-4" style="font-size:13.5px;">Enter your username or email and we’ll send you a secure reset link.</p>
+              <form id="forgot-form" autocomplete="on">
+                <div class="form-group mb-3">
+                  <label class="form-label">Username or email</label>
+                  <input type="text" id="forgot-id" class="form-control" placeholder="Enter username or email" autocomplete="username" />
+                </div>
+                <div id="forgot-turnstile" class="mb-3" style="display:none; justify-content:center;"></div>
+                <div id="forgot-error" class="alert alert-danger py-2 px-3 mb-3" style="display:none"></div>
+                <div id="forgot-success" class="alert alert-success py-2 px-3 mb-3" style="display:none"></div>
+                <div class="text-center">
+                  <button type="submit" id="forgot-btn" class="btn btn-primary btn-block">Send reset link</button>
+                </div>
+              </form>
+              <div class="text-center mt-3">
+                <a href="javascript:void(0);" id="forgot-back" class="text-primary" style="font-size:13px;">← Back to sign in</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Reset password (opened from the emailed link: #reset-password?token=…) ── -->
+          <div class="card mb-0 h-auto" id="reset-card" style="display:none;">
+            <div class="card-body">
+              <div class="text-center mb-4">
+                <img src="/images/brand/GR-logo-vertical-color.png" alt="G&amp;R Enterprise" class="grc-login-logo" />
+              </div>
+              <h4 class="text-center mb-4">Choose a new password</h4>
+              <div id="reset-invalid" class="text-center" style="display:none;">
+                <div class="alert alert-warning py-2 px-3 mb-3">This reset link is invalid or has expired. Please request a new one.</div>
+                <a href="javascript:void(0);" id="reset-req-new" class="btn btn-outline-primary btn-block">Request a new link</a>
+              </div>
+              <form id="reset-form" autocomplete="off" style="display:none;">
+                <div class="form-group mb-3">
+                  <label class="form-label">New password</label>
+                  <div class="position-relative">
+                    <input type="password" id="reset-pass" class="form-control" placeholder="New password" autocomplete="new-password" />
+                    <span class="show-pass eye"><i class="fa fa-eye-slash"></i><i class="fa fa-eye"></i></span>
+                  </div>
+                  <small class="text-muted">At least 8 characters with an uppercase letter, a lowercase letter, a number and a special character.</small>
+                </div>
+                <div class="form-group mb-3">
+                  <label class="form-label">Confirm new password</label>
+                  <input type="password" id="reset-pass2" class="form-control" placeholder="Re-enter new password" autocomplete="new-password" />
+                </div>
+                <div id="reset-error" class="alert alert-danger py-2 px-3 mb-3" style="display:none"></div>
+                <div id="reset-success" class="alert alert-success py-2 px-3 mb-3" style="display:none"></div>
+                <div class="text-center">
+                  <button type="submit" id="reset-btn" class="btn btn-primary btn-block">Set new password</button>
+                </div>
+              </form>
+              <div class="text-center mt-3">
+                <a href="javascript:void(0);" id="reset-back" class="text-primary" style="font-size:13px;">← Back to sign in</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ APP SHELL (Omah) ════════════ -->
+  <div id="main-wrapper">
+
+    <!-- nav header -->
+    <div class="nav-header">
+      <a href="#dashboard" class="brand-logo">
+        <img src="/images/brand/GR-logo-horizontal-white.png" alt="G&amp;R Enterprise" class="grc-logo-full" />
+        <img src="/images/brand/GR-icon-white.png" alt="G&amp;R" class="grc-logo-mark" />
+      </a>
+      <div class="nav-control">
+        <div class="hamburger"><span class="line"></span><span class="line"></span><span class="line"></span></div>
+      </div>
+    </div>
+
+    <!-- header / topbar -->
+    <div class="header">
+      <div class="header-content">
+        <nav class="navbar navbar-expand">
+          <div class="collapse navbar-collapse justify-content-between">
+            <div class="header-left">
+              <div class="dashboard_bar" id="page-title">Dashboard</div>
+            </div>
+            <ul class="navbar-nav header-right">
+              <li class="nav-item me-3">
+                <a class="nav-link p-0 position-relative" href="#approvals" title="Approval Center" style="font-size:22px;color:#0A2540;">
+                  <i class="fa fa-clipboard-check"></i>
+                  <span id="approval-badge" class="badge bg-danger text-white" style="display:none;position:absolute;top:-6px;right:-10px;border-radius:10px;font-size:10px;padding:2px 6px;">0</span>
+                </a>
+              </li>
+              <li class="nav-item me-3">
+                <a class="nav-link p-0 position-relative" href="#notifications" title="Notifications" style="font-size:22px;color:#0A2540;">
+                  <i class="fa fa-bell"></i>
+                  <span id="notif-badge" class="badge bg-danger text-white" style="display:none;position:absolute;top:-6px;right:-10px;border-radius:10px;font-size:10px;padding:2px 6px;">0</span>
+                </a>
+              </li>
+              <li class="nav-item dropdown me-3">
+                <a class="nav-link p-0" href="javascript:void(0);" role="button" data-bs-toggle="dropdown" title="Language" style="font-size:21px;color:#0A2540;">
+                  <i class="fa fa-language"></i>
+                </a>
+                <div class="dropdown-menu dropdown-menu-end">
+                  <a href="javascript:void(0);" class="dropdown-item" onclick="GRC.setLang('en')">English</a>
+                  <a href="javascript:void(0);" class="dropdown-item" onclick="GRC.setLang('ar')">العربية</a>
+                </div>
+              </li>
+              <li class="nav-item dropdown header-profile">
+                <a class="nav-link" href="javascript:void(0);" role="button" data-bs-toggle="dropdown">
+                  <div class="header-info">
+                    <span class="text-black" id="hp-name">User</span>
+                    <p class="fs-12 mb-0" id="hp-role">—</p>
+                  </div>
+                  <div class="grc-avatar" id="hp-avatar">U</div>
+                </a>
+                <div class="dropdown-menu dropdown-menu-end">
+                  <a href="javascript:void(0);" id="changepw-link" class="dropdown-item ai-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <span class="ms-2">Change password</span>
+                  </a>
+                  <a href="javascript:void(0);" id="trusted-link" class="dropdown-item ai-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                    <span class="ms-2">My trusted devices</span>
+                  </a>
+                  <a href="javascript:void(0);" id="logout-link" class="dropdown-item ai-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="text-danger" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    <span class="ms-2">Sign out</span>
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <!-- sidebar (metismenu) -->
+    <div class="deznav">
+      <div class="deznav-scroll">
+        <ul class="metismenu" id="menu">
+          <li><a class="ai-icon" href="#dashboard"><i class="fa fa-home"></i><span class="nav-text">Dashboard</span></a></li>
+          <li>
+            <a class="has-arrow ai-icon" href="javascript:void(0);"><i class="fa fa-chart-pie"></i><span class="nav-text">Dashboards</span></a>
+            <ul>
+              <li><a href="#finance">Finance Dashboard</a></li>
+              <li><a href="#procurement-dashboard">Procurement Dashboard</a></li>
+              <li><a href="#equipment-dashboard">Equipment Dashboard</a></li>
+              <li><a href="#reports">Reports</a></li>
+            </ul>
+          </li>
+          <li><a class="ai-icon" href="#approvals"><i class="fa fa-bell"></i><span class="nav-text">Approvals</span></a></li>
+
+          <li>
+            <a class="has-arrow ai-icon" href="javascript:void(0);"><i class="fa fa-handshake"></i><span class="nav-text">Sales</span></a>
+            <ul>
+              <li><a href="#items">Item Library</a></li>
+              <li><a href="#clients">Clients</a></li>
+              <li><a href="#inquiries">Inquiries</a></li>
+              <li><a href="#site-surveys">Site Surveys</a></li>
+              <li><a href="#boq">BOQ</a></li>
+              <li><a href="#estimation">Estimation</a></li>
+              <li><a href="#quotations">Quotations</a></li>
+              <li><a href="#delivery-terms">Delivery Terms</a></li>
+              <li><a href="#delivery-periods">Delivery Periods</a></li>
+            </ul>
+          </li>
+
+          <li>
+            <a class="has-arrow ai-icon" href="javascript:void(0);"><i class="fa fa-folder-open"></i><span class="nav-text">Projects</span></a>
+            <ul>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#cost-codes">WBS / Cost Codes</a></li>
+              <li><a href="#tasks">WBS / Schedule</a></li>
+              <li><a href="#gantt">Gantt / Critical Path</a></li>
+              <li><a href="#milestones">Milestones</a></li>
+              <li><a href="#progress">Progress</a></li>
+              <li><a href="#change-orders">Change Orders</a></li>
+              <li><a href="#resources">Resources</a></li>
+              <li><a href="#timesheets">Timesheets</a></li>
+            </ul>
+          </li>
+
+          <li>
+            <a class="has-arrow ai-icon" href="javascript:void(0);"><i class="fa fa-shopping-cart"></i><span class="nav-text">Procurement</span></a>
+            <ul>
+              <li><a href="#material-requests">Material Requests</a></li>
+              <li><a href="#rfqs">RFQs</a></li>
+              <li><a href="#purchase-orders">Purchase Orders</a></li>
+              <li><a href="#goods-receipts">Goods Receipts</a></li>
+              <li><a href="#vendor-invoices">Vendor Invoices</a></li>
+              <li><a href="#vendor-payments">Vendor Payments</a></li>
+              <li><a href="#vendor-quotations">Vendor Quotations</a></li>
+              <li><a href="#vendors">Vendors</a></li>
+            </ul>
+          </li>
+
+          <li>
+            <a class="has-arrow ai-icon" href="javascript:void(0);"><i class="fa fa-warehouse"></i><span class="nav-text">Inventory</span></a>
+            <ul>
+              <li><a href="#materials">Materials</a></li>
+              <li><a href="#warehouses">Warehouses</a></li>
+              <li><a href="#stock">Stock</a></li>
+              <li><a href="#stock-transfers">Stock Transfers</a></li>
+              <li><a href="#low-stock">Low Stock Alerts</a></li>
+              <li><a href="#consumption">Consumption</a></li>
+            </ul>
+          </li>
+
+          <li>
+            <a class="has-arrow ai-icon" href="javascript:void(0);"><i class="fa fa-coins"></i><span class="nav-text">Finance</span></a>
+            <ul>
+              <li><a href="#budgets">Budgets</a></li>
+              <li><a href="#invoices">Client Invoices</a></li>
+              <li><a href="#payments">Client Payments</a></li>
+              <li><a href="#retention-releases">Retention Releases</a></li>
+              <li><a href="#advances">Advance Payments</a></li>
+              <li><a href="#expenses">Expenses</a></li>
+              <li><a href="#custody">Custody</a></li>
+              <li><a href="#expense-categories">Expense Categories</a></li>
+              <li><a href="#contracts">Contracts</a></li>
+            </ul>
+          </li>
+
+          <li>
+            <a class="has-arrow ai-icon" href="javascript:void(0);"><i class="fa fa-truck"></i><span class="nav-text">Equipment</span></a>
+            <ul>
+              <li><a href="#equipment">Equipment</a></li>
+              <li><a href="#equipment-categories">Categories</a></li>
+              <li><a href="#allocations">Allocations</a></li>
+              <li><a href="#utilization">Utilization</a></li>
+              <li><a href="#fuel">Fuel</a></li>
+              <li><a href="#maintenance">Maintenance</a></li>
+              <li><a href="#equipment-costs">Equipment Costs</a></li>
+              <li><a href="#equipment-requests">Equipment Requests</a></li>
+            </ul>
+          </li>
+
+          <li>
+            <a class="has-arrow ai-icon" href="javascript:void(0);"><i class="fa fa-clipboard-list"></i><span class="nav-text">Field</span></a>
+            <ul>
+              <li><a href="#rfis">RFIs</a></li>
+              <li><a href="#daily-logs">Daily Logs</a></li>
+              <li><a href="#risks">Risk Register</a></li>
+              <li><a href="#punch-items">Punch List</a></li>
+              <li><a href="#documents">Documents</a></li>
+            </ul>
+          </li>
+
+          <li>
+            <a class="has-arrow ai-icon" href="javascript:void(0);"><i class="fa fa-cog"></i><span class="nav-text">System</span></a>
+            <ul>
+              <li><a href="#activity-center">Activity Center</a></li>
+              <li><a href="#users">Users</a></li>
+              <li><a href="#roles">Roles &amp; Permissions</a></li>
+              <li><a href="#departments">Departments</a></li>
+              <li><a href="#designations">Designations</a></li>
+              <li><a href="#approval-matrix">Approval Matrix</a></li>
+              <li><a href="#approvals-register">Approvals Register</a></li>
+              <li><a href="#delegations">Delegations</a></li>
+              <li><a href="#numbering">Numbering</a></li>
+              <li><a href="#pdf-templates">PDF Templates</a></li>
+              <li><a href="#system-config">System Configuration</a></li>
+              <li><a href="#mobile-app-versions">Mobile App Versions</a></li>
+              <li><a href="#mobile-devices">Mobile Devices</a></li>
+              <li><a href="#audit">Audit Log</a></li>
+              <li><a href="#settings">Company &amp; Branding</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="copyright px-4 pb-4 pt-2">
+          <p class="fs-12 mb-0 text-muted">G&amp;R Enterprise</p>
+          <p class="fs-12 mb-0 text-muted">© 2026 · v2.1</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- mobile nav backdrop (tap to close the drawer) -->
+    <div id="grc-nav-backdrop"></div>
+
+    <!-- content -->
+    <div class="content-body">
+      <div class="container-fluid" id="app-content"></div>
+    </div>
+
+    <div class="footer">
+      <div class="copyright"><p>G&amp;R Enterprise · © 2026</p></div>
+    </div>
+  </div>
+
+  <!-- Omah JS bundle -->
+  <script src="/Omah/vendor/global/global.min.js"></script>
+  <script src="/Omah/vendor/bootstrap-select/dist/js/bootstrap-select.min.js"></script>
+  <script src="/Omah/vendor/deznav/deznav.min.js"></script>
+  <script src="/Omah/js/custom.min.js"></script>
+  <script src="/Omah/js/deznav-init.js?v=26"></script>
+  <!-- Charting (bundled with Omah) -->
+  <script src="/Omah/vendor/chartjs/chart.bundle.min.js"></script>
+  <!-- GRC app -->
+  <script src="/js/i18n.js?v=27"></script>
+  <script src="/js/crud.js?v=122"></script>
+  <script src="/js/systemconfig.js?v=1"></script>
+  <script src="/js/custody.js?v=1"></script>
+  <script src="/js/rfq.js?v=2"></script>
+  <script src="/js/clients.js?v=2"></script>
+  <script src="/js/hub.js?v=46"></script>
+  <script src="/js/analytics.js?v=47"></script>
+  <script src="/js/gantt.js?v=32"></script>
+  <script src="/js/site-survey.js?v=4"></script>
+  <script src="/js/app.js?v=61"></script>
+</body>
+</html>

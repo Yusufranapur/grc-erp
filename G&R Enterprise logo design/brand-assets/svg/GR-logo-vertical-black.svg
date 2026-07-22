@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="250" viewBox="0 0 360 250">
+  <defs>
+    <linearGradient id="grTile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2E7BF6"></stop>
+      <stop offset="0.52" stop-color="#164FC4"></stop>
+      <stop offset="1" stop-color="#0A2540"></stop>
+    </linearGradient>
+    <linearGradient id="grSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"></stop>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"></stop>
+    </linearGradient>
+  </defs>
+  <g transform="translate(120,10)">
+    <rect x="6" y="6" width="108" height="108" rx="30" fill="none" stroke="#0B1220" stroke-width="4"></rect>
+    
+    <g fill="none" stroke="#0B1220" stroke-width="2.4" stroke-linecap="round" opacity="0.85">
+      <path d="M 60 15 A 45 45 0 0 1 101 78" stroke-dasharray="2.5 8"></path>
+      <path d="M 60 105 A 45 45 0 0 1 19 42" stroke-dasharray="2.5 8"></path>
+    </g>
+    <circle cx="101" cy="78" r="4.4" fill="#0B1220" opacity="0.85"></circle>
+    <circle cx="19" cy="42" r="4.4" fill="#0B1220" opacity="0.85"></circle>
+    <text x="60" y="61" text-anchor="middle" dominant-baseline="central" font-family="Sora, sans-serif" font-weight="700" font-size="46" letter-spacing="-2" fill="#0B1220">GR</text></g>
+  <text x="180" y="192" text-anchor="middle" font-family="Sora, sans-serif" font-weight="700" font-size="38" letter-spacing="-1" fill="#0B1220">G<tspan font-weight="500" fill="rgba(11,18,32,0.55)">&amp;</tspan>R Enterprise</text>
+  <text x="180" y="222" text-anchor="middle" font-family="Sora, sans-serif" font-weight="500" font-size="13" letter-spacing="4.5" fill="rgba(11,18,32,0.55)">INFORMATION TECHNOLOGY</text>
+</svg>

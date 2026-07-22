@@ -1,0 +1,3 @@
+{
+  "_comment": "English is the source language — UI strings are authored in English in the code, so this dictionary is intentionally empty (identity). To add a language, copy ar.json to <code>.json, translate the values, and register the code in js/i18n.js (LANGS). No code or database change is required."
+}

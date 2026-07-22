@@ -1,0 +1,566 @@
+2026-07-09 11:09:05.678 +03:00 [INF] PDF Arabic font family: Tahoma
+2026-07-09 11:09:07.100 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'ApprovalDecision'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.101 +03:00 [WRN] Entity 'ApprovalRequest' has a global query filter defined and is the required end of a relationship with the entity 'ApprovalStep'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.103 +03:00 [WRN] Entity 'Project' has a global query filter defined and is the required end of a relationship with the entity 'Baseline'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.103 +03:00 [WRN] Entity 'Boq' has a global query filter defined and is the required end of a relationship with the entity 'BoqLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.103 +03:00 [WRN] Entity 'Boq' has a global query filter defined and is the required end of a relationship with the entity 'BoqRevision'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.103 +03:00 [WRN] Entity 'Budget' has a global query filter defined and is the required end of a relationship with the entity 'BudgetLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.103 +03:00 [WRN] Entity 'ChangeOrder' has a global query filter defined and is the required end of a relationship with the entity 'ChangeOrderLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.103 +03:00 [WRN] Entity 'Client' has a global query filter defined and is the required end of a relationship with the entity 'ClientContact'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.103 +03:00 [WRN] Entity 'Contract' has a global query filter defined and is the required end of a relationship with the entity 'ContractMilestone'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.103 +03:00 [WRN] Entity 'CustodyAssignment' has a global query filter defined and is the required end of a relationship with the entity 'CustodyAssignmentProject'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.103 +03:00 [WRN] Entity 'CustodyAssignment' has a global query filter defined and is the required end of a relationship with the entity 'CustodyEntry'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.103 +03:00 [WRN] Entity 'CostCode' has a global query filter defined and is the required end of a relationship with the entity 'CustodyExpenseLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.103 +03:00 [WRN] Entity 'DailyLog' has a global query filter defined and is the required end of a relationship with the entity 'DailyLogEquipment'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.103 +03:00 [WRN] Entity 'DailyLog' has a global query filter defined and is the required end of a relationship with the entity 'DailyLogLabour'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.103 +03:00 [WRN] Entity 'Estimation' has a global query filter defined and is the required end of a relationship with the entity 'EstimationLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.103 +03:00 [WRN] Entity 'GoodsReceipt' has a global query filter defined and is the required end of a relationship with the entity 'GrnLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.103 +03:00 [WRN] Entity 'Invoice' has a global query filter defined and is the required end of a relationship with the entity 'InvoiceLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.103 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'LoginOtpChallenge'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.103 +03:00 [WRN] Entity 'MaterialRequest' has a global query filter defined and is the required end of a relationship with the entity 'MaterialRequestLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.104 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'Notification'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.104 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'PasswordHistory'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.104 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'PasswordResetToken'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.104 +03:00 [WRN] Entity 'CostCode' has a global query filter defined and is the required end of a relationship with the entity 'PoLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.104 +03:00 [WRN] Entity 'ProgressUpdate' has a global query filter defined and is the required end of a relationship with the entity 'ProgressLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.104 +03:00 [WRN] Entity 'Project' has a global query filter defined and is the required end of a relationship with the entity 'ProjectMember'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.104 +03:00 [WRN] Entity 'Quotation' has a global query filter defined and is the required end of a relationship with the entity 'QuotationLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.104 +03:00 [WRN] Entity 'Quotation' has a global query filter defined and is the required end of a relationship with the entity 'QuotationRevision'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.104 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'RefreshToken'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.104 +03:00 [WRN] Entity 'Rfq' has a global query filter defined and is the required end of a relationship with the entity 'RfqVendor'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.104 +03:00 [WRN] Entity 'Risk' has a global query filter defined and is the required end of a relationship with the entity 'RiskAction'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.104 +03:00 [WRN] Entity 'Role' has a global query filter defined and is the required end of a relationship with the entity 'RolePermission'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.104 +03:00 [WRN] Entity 'ProjectTask' has a global query filter defined and is the required end of a relationship with the entity 'TaskDependency'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.104 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'TrustedDevice'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.104 +03:00 [WRN] Entity 'Role' has a global query filter defined and is the required end of a relationship with the entity 'UserRole'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.104 +03:00 [WRN] Entity 'Vendor' has a global query filter defined and is the required end of a relationship with the entity 'VendorContact'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.104 +03:00 [WRN] Entity 'CostCode' has a global query filter defined and is the required end of a relationship with the entity 'VendorInvoiceLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:07.104 +03:00 [WRN] Entity 'VendorQuotation' has a global query filter defined and is the required end of a relationship with the entity 'VendorQuotationLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:09:08.200 +03:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-07-09 11:09:08.291 +03:00 [INF] No migrations were applied. The database is already up to date.
+2026-07-09 11:09:09.137 +03:00 [INF] Now listening on: http://localhost:5098
+2026-07-09 11:09:09.139 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-09 11:09:09.140 +03:00 [INF] Hosting environment: Development
+2026-07-09 11:09:09.140 +03:00 [INF] Content root path: D:\New G&R\src\GRC.Web
+2026-07-09 11:09:09.325 +03:00 [INF] HTTP GET /index.html responded 200 in 41.0496 ms
+2026-07-09 11:09:09.319 +03:00 [INF] HTTP HEAD /index.html responded 200 in 33.0684 ms
+2026-07-09 11:09:09.362 +03:00 [INF] HTTP GET /js/hub.js responded 200 in 3.7266 ms
+2026-07-09 11:09:09.368 +03:00 [INF] HTTP GET /js/app.js responded 200 in 1.2271 ms
+2026-07-09 11:09:09.373 +03:00 [INF] HTTP GET /js/analytics.js responded 200 in 8.3164 ms
+2026-07-09 11:09:09.374 +03:00 [INF] HTTP GET /js/crud.js responded 200 in 14.9608 ms
+2026-07-09 11:09:09.603 +03:00 [INF] HTTP GET /api/v1/auth/me responded 401 in 60.3304 ms
+2026-07-09 11:09:09.641 +03:00 [INF] HTTP GET /api/v1/auth/microsoft/status responded 200 in 97.5430 ms
+2026-07-09 11:09:09.894 +03:00 [INF] HTTP POST /api/v1/auth/refresh responded 401 in 152.9359 ms
+2026-07-09 11:09:09.905 +03:00 [INF] HTTP POST /api/v1/auth/logout responded 204 in 6.9984 ms
+2026-07-09 11:09:09.913 +03:00 [INF] HTTP GET /api/v1/auth/security-config responded 200 in 14.0148 ms
+2026-07-09 11:09:09.918 +03:00 [INF] HTTP GET /api/v1/auth/security-config responded 200 in 5.0713 ms
+2026-07-09 11:09:21.933 +03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-07-09 11:09:22.286 +03:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 442.5722 ms
+2026-07-09 11:09:22.370 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 73.4495 ms
+2026-07-09 11:09:22.384 +03:00 [INF] HTTP GET /api/v1/analytics/ar-aging responded 200 in 89.3463 ms
+2026-07-09 11:09:22.394 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 21.4037 ms
+2026-07-09 11:09:22.398 +03:00 [INF] HTTP GET /api/v1/analytics/ar-aging responded 200 in 11.8663 ms
+2026-07-09 11:09:22.402 +03:00 [INF] HTTP GET /api/v1/analytics/ap-aging responded 200 in 106.5651 ms
+2026-07-09 11:09:22.402 +03:00 [INF] HTTP GET /api/v1/analytics/cash-flow responded 200 in 107.1671 ms
+2026-07-09 11:09:22.410 +03:00 [INF] HTTP GET /api/v1/analytics/ap-aging responded 200 in 7.4640 ms
+2026-07-09 11:09:22.411 +03:00 [INF] HTTP GET /api/v1/analytics/cash-flow responded 200 in 7.4536 ms
+2026-07-09 11:09:22.506 +03:00 [INF] HTTP GET /api/v1/analytics/portfolio responded 200 in 212.4561 ms
+2026-07-09 11:09:22.519 +03:00 [INF] HTTP GET /api/v1/analytics/portfolio responded 200 in 12.3073 ms
+2026-07-09 11:09:22.623 +03:00 [INF] HTTP GET /api/v1/analytics/projects-at-risk responded 200 in 321.1223 ms
+2026-07-09 11:09:22.642 +03:00 [INF] HTTP GET /api/v1/analytics/projects-at-risk responded 200 in 17.7202 ms
+2026-07-09 11:09:29.455 +03:00 [INF] HTTP GET /api/v1/projects responded 200 in 144.0450 ms
+2026-07-09 11:09:29.522 +03:00 [INF] HTTP GET /api/v1/users responded 200 in 62.9382 ms
+2026-07-09 11:09:29.544 +03:00 [INF] HTTP GET /api/v1/list-presets responded 200 in 16.0643 ms
+2026-07-09 11:09:29.620 +03:00 [INF] HTTP GET /api/v1/expenses responded 200 in 62.4596 ms
+2026-07-09 11:09:29.658 +03:00 [INF] HTTP GET /api/v1/approvals/stamps responded 200 in 33.5110 ms
+2026-07-09 11:09:29.670 +03:00 [INF] HTTP GET /api/v1/expenses/19 responded 404 in 6.1354 ms
+2026-07-09 11:10:22.306 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 4.4111 ms
+2026-07-09 11:10:22.314 +03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-07-09 11:10:22.314 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 13.8994 ms
+2026-07-09 11:10:22.350 +03:00 [INF] HTTP GET /api/v1/auth/me responded 200 in 48.0981 ms
+2026-07-09 11:10:29.884 +03:00 [INF] HTTP GET /index.html responded 304 in 0.6158 ms
+2026-07-09 11:10:29.913 +03:00 [INF] HTTP GET /js/crud.js responded 200 in 8.1760 ms
+2026-07-09 11:10:30.011 +03:00 [INF] HTTP GET /api/v1/auth/microsoft/status responded 200 in 2.3771 ms
+2026-07-09 11:10:30.014 +03:00 [INF] HTTP GET /api/v1/auth/me responded 200 in 5.5769 ms
+2026-07-09 11:10:30.045 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 1.9616 ms
+2026-07-09 11:10:30.047 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 4.9462 ms
+2026-07-09 11:10:30.066 +03:00 [INF] HTTP GET /api/v1/projects responded 200 in 24.9149 ms
+2026-07-09 11:10:30.100 +03:00 [INF] HTTP GET /api/v1/users responded 200 in 31.0888 ms
+2026-07-09 11:10:30.109 +03:00 [INF] HTTP GET /api/v1/list-presets responded 200 in 5.1797 ms
+2026-07-09 11:10:30.134 +03:00 [INF] HTTP GET /api/v1/expenses responded 200 in 20.5112 ms
+2026-07-09 11:10:30.156 +03:00 [INF] HTTP GET /api/v1/approvals/stamps responded 200 in 18.6079 ms
+2026-07-09 11:10:30.195 +03:00 [INF] HTTP GET /api/v1/expenses/19 responded 404 in 34.9067 ms
+2026-07-09 11:10:30.205 +03:00 [INF] HTTP GET /api/v1/expenses responded 200 in 3.2766 ms
+2026-07-09 11:10:52.558 +03:00 [INF] HTTP GET /api/v1/projects/6/members responded 200 in 35.0393 ms
+2026-07-09 11:10:52.563 +03:00 [INF] HTTP GET /api/v1/projects/6 responded 200 in 43.3769 ms
+2026-07-09 11:10:52.654 +03:00 [INF] HTTP GET /api/v1/projects/6/cost-ledger responded 200 in 131.2942 ms
+2026-07-09 11:10:52.704 +03:00 [INF] HTTP GET /api/v1/projects/6/financials responded 200 in 184.5955 ms
+2026-07-09 11:10:52.745 +03:00 [INF] HTTP GET /api/v1/projects/6/s-curve responded 200 in 37.4801 ms
+2026-07-09 11:10:52.748 +03:00 [INF] HTTP GET /api/v1/budgets responded 200 in 40.6670 ms
+2026-07-09 11:10:52.800 +03:00 [INF] HTTP GET /api/v1/projects/6/closeout-readiness responded 200 in 91.9626 ms
+2026-07-09 11:10:52.832 +03:00 [INF] HTTP GET /api/v1/cost-centers responded 200 in 124.2234 ms
+2026-07-09 11:10:52.842 +03:00 [INF] HTTP GET /api/v1/projects/6/related responded 200 in 133.9869 ms
+2026-07-09 11:11:12.743 +03:00 [INF] HTTP GET /api/v1/approvals/pending responded 200 in 24.2298 ms
+2026-07-09 11:11:12.832 +03:00 [INF] HTTP GET /api/v1/approvals/48 responded 200 in 84.1548 ms
+2026-07-09 11:11:29.598 +03:00 [INF] HTTP GET /api/v1/analytics/cash-flow responded 200 in 46.8546 ms
+2026-07-09 11:11:29.606 +03:00 [INF] HTTP GET /api/v1/analytics/ar-aging responded 200 in 59.1054 ms
+2026-07-09 11:11:29.630 +03:00 [INF] HTTP GET /api/v1/analytics/ap-aging responded 200 in 81.4628 ms
+2026-07-09 11:11:29.694 +03:00 [INF] HTTP GET /api/v1/analytics/portfolio responded 200 in 147.2004 ms
+2026-07-09 11:11:29.773 +03:00 [INF] HTTP GET /api/v1/analytics/projects-at-risk responded 200 in 223.0577 ms
+2026-07-09 11:11:30.046 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 3.5901 ms
+2026-07-09 11:11:30.066 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 24.1200 ms
+2026-07-09 11:11:30.068 +03:00 [INF] HTTP GET /api/v1/auth/me responded 200 in 24.9360 ms
+2026-07-09 11:11:40.341 +03:00 [INF] HTTP GET /api/v1/approvals/pending responded 200 in 6.8863 ms
+2026-07-09 11:11:50.244 +03:00 [INF] HTTP GET /api/v1/clients responded 200 in 24.9785 ms
+2026-07-09 11:11:50.272 +03:00 [INF] HTTP GET /api/v1/users responded 200 in 24.0337 ms
+2026-07-09 11:11:50.280 +03:00 [INF] HTTP GET /api/v1/list-presets responded 200 in 3.4196 ms
+2026-07-09 11:11:50.375 +03:00 [INF] HTTP GET /api/v1/quotations responded 200 in 92.1359 ms
+2026-07-09 11:11:50.390 +03:00 [INF] HTTP GET /api/v1/approvals/stamps responded 200 in 11.0686 ms
+2026-07-09 11:12:13.471 +03:00 [INF] HTTP GET /api/v1/share responded 200 in 29.5838 ms
+2026-07-09 11:12:29.724 +03:00 [INF] HTTP GET /api/v1/auth/me responded 200 in 23.4797 ms
+2026-07-09 11:12:30.054 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 5.1047 ms
+2026-07-09 11:12:30.063 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 15.2525 ms
+2026-07-09 11:12:56.075 +03:00 [INF] HTTP GET /index.html responded 304 in 0.3706 ms
+2026-07-09 11:12:56.099 +03:00 [INF] HTTP GET /js/crud.js responded 304 in 0.2991 ms
+2026-07-09 11:12:56.100 +03:00 [INF] HTTP GET /js/hub.js responded 304 in 0.3005 ms
+2026-07-09 11:12:56.094 +03:00 [ERR] HTTP GET /api/v1/projects/6/members responded 500 in 17.7100 ms
+System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at GRC.Web.Controllers.ProjectsController.Members(Int64 id, CancellationToken ct) in D:\New G&R\src\GRC.Web\Controllers\ProjectsController.cs:line 132
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at GRC.Web.Services.DbExceptionMiddleware.Invoke(HttpContext ctx) in D:\New G&R\src\GRC.Web\Services\DbExceptionMiddleware.cs:line 20
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-07-09 11:12:56.126 +03:00 [INF] HTTP GET /js/app.js responded 304 in 0.3143 ms
+2026-07-09 11:12:56.126 +03:00 [INF] HTTP GET /js/analytics.js responded 304 in 0.3214 ms
+2026-07-09 11:12:56.172 +03:00 [INF] HTTP GET /i18n/ar.json responded 200 in 0.9777 ms
+2026-07-09 11:12:56.183 +03:00 [ERR] HTTP GET /api/v1/projects/6/financials responded 500 in 108.8082 ms
+Microsoft.Data.SqlClient.SqlException (0x80131904): A severe error occurred on the current command.  The results, if any, should be discarded.
+Operation cancelled by user.
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at GRC.Web.Services.ProjectFinancials.BudgetTotalAsync(Int64 id, CancellationToken ct) in D:\New G&R\src\GRC.Web\Services\ProjectFinancials.cs:line 45
+   at GRC.Web.Controllers.ProjectsController.Financials(Int64 id, CancellationToken ct) in D:\New G&R\src\GRC.Web\Controllers\ProjectsController.cs:line 167
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at GRC.Web.Services.DbExceptionMiddleware.Invoke(HttpContext ctx) in D:\New G&R\src\GRC.Web\Services\DbExceptionMiddleware.cs:line 20
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+ClientConnectionId:1dd1fe9f-46cc-4fc2-995f-2c7e5c2e9f5b
+2026-07-09 11:12:56.183 +03:00 [ERR] HTTP GET /api/v1/projects/6/cost-ledger responded 500 in 107.9219 ms
+Microsoft.Data.SqlClient.SqlException (0x80131904): A severe error occurred on the current command.  The results, if any, should be discarded.
+Operation cancelled by user.
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at GRC.Web.Controllers.ProjectsController.CostLedger(Int64 id, CancellationToken ct) in D:\New G&R\src\GRC.Web\Controllers\ProjectsController.cs:line 255
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at GRC.Web.Services.DbExceptionMiddleware.Invoke(HttpContext ctx) in D:\New G&R\src\GRC.Web\Services\DbExceptionMiddleware.cs:line 20
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+ClientConnectionId:70df8458-a81e-449b-80c9-c5c9d18c8aea
+2026-07-09 11:12:56.183 +03:00 [ERR] HTTP GET /api/v1/projects/6 responded 500 in 108.7418 ms
+Microsoft.Data.SqlClient.SqlException (0x80131904): A severe error occurred on the current command.  The results, if any, should be discarded.
+Operation cancelled by user.
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at GRC.Web.Controllers.ProjectsController.Get(Int64 id, CancellationToken ct) in D:\New G&R\src\GRC.Web\Controllers\ProjectsController.cs:line 66
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at GRC.Web.Services.DbExceptionMiddleware.Invoke(HttpContext ctx) in D:\New G&R\src\GRC.Web\Services\DbExceptionMiddleware.cs:line 20
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+ClientConnectionId:f4f6af4b-5a14-4731-98cb-ac0904d256b9
+2026-07-09 11:12:56.188 +03:00 [ERR] An unhandled exception has occurred while executing the request.
+Microsoft.Data.SqlClient.SqlException (0x80131904): A severe error occurred on the current command.  The results, if any, should be discarded.
+Operation cancelled by user.
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at GRC.Web.Services.ProjectFinancials.BudgetTotalAsync(Int64 id, CancellationToken ct) in D:\New G&R\src\GRC.Web\Services\ProjectFinancials.cs:line 45
+   at GRC.Web.Controllers.ProjectsController.Financials(Int64 id, CancellationToken ct) in D:\New G&R\src\GRC.Web\Controllers\ProjectsController.cs:line 167
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at GRC.Web.Services.DbExceptionMiddleware.Invoke(HttpContext ctx) in D:\New G&R\src\GRC.Web\Services\DbExceptionMiddleware.cs:line 20
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Program.<>c.<<<Main>$>b__0_7>d.MoveNext() in D:\New G&R\src\GRC.Web\Program.cs:line 252
+--- End of stack trace from previous location ---
+   at Program.<>c.<<<Main>$>b__0_6>d.MoveNext() in D:\New G&R\src\GRC.Web\Program.cs:line 211
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+ClientConnectionId:1dd1fe9f-46cc-4fc2-995f-2c7e5c2e9f5b
+2026-07-09 11:12:56.189 +03:00 [ERR] An unhandled exception has occurred while executing the request.
+Microsoft.Data.SqlClient.SqlException (0x80131904): A severe error occurred on the current command.  The results, if any, should be discarded.
+Operation cancelled by user.
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at GRC.Web.Controllers.ProjectsController.CostLedger(Int64 id, CancellationToken ct) in D:\New G&R\src\GRC.Web\Controllers\ProjectsController.cs:line 255
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at GRC.Web.Services.DbExceptionMiddleware.Invoke(HttpContext ctx) in D:\New G&R\src\GRC.Web\Services\DbExceptionMiddleware.cs:line 20
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Program.<>c.<<<Main>$>b__0_7>d.MoveNext() in D:\New G&R\src\GRC.Web\Program.cs:line 252
+--- End of stack trace from previous location ---
+   at Program.<>c.<<<Main>$>b__0_6>d.MoveNext() in D:\New G&R\src\GRC.Web\Program.cs:line 211
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+ClientConnectionId:70df8458-a81e-449b-80c9-c5c9d18c8aea
+2026-07-09 11:12:56.190 +03:00 [ERR] An unhandled exception has occurred while executing the request.
+Microsoft.Data.SqlClient.SqlException (0x80131904): A severe error occurred on the current command.  The results, if any, should be discarded.
+Operation cancelled by user.
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at GRC.Web.Controllers.ProjectsController.Get(Int64 id, CancellationToken ct) in D:\New G&R\src\GRC.Web\Controllers\ProjectsController.cs:line 66
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at GRC.Web.Services.DbExceptionMiddleware.Invoke(HttpContext ctx) in D:\New G&R\src\GRC.Web\Services\DbExceptionMiddleware.cs:line 20
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Program.<>c.<<<Main>$>b__0_7>d.MoveNext() in D:\New G&R\src\GRC.Web\Program.cs:line 252
+--- End of stack trace from previous location ---
+   at Program.<>c.<<<Main>$>b__0_6>d.MoveNext() in D:\New G&R\src\GRC.Web\Program.cs:line 211
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+ClientConnectionId:f4f6af4b-5a14-4731-98cb-ac0904d256b9
+2026-07-09 11:12:56.229 +03:00 [INF] HTTP GET /api/v1/auth/microsoft/status responded 200 in 3.2909 ms
+2026-07-09 11:12:56.232 +03:00 [INF] HTTP GET /api/v1/auth/me responded 200 in 6.7282 ms
+2026-07-09 11:12:56.252 +03:00 [INF] HTTP GET /api/v1/projects/6/members responded 200 in 1.7183 ms
+2026-07-09 11:12:56.252 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 1.9985 ms
+2026-07-09 11:12:56.258 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 7.8508 ms
+2026-07-09 11:12:56.265 +03:00 [INF] HTTP GET /api/v1/projects/6 responded 200 in 19.1834 ms
+2026-07-09 11:12:56.309 +03:00 [INF] HTTP GET /api/v1/projects/6/cost-ledger responded 200 in 60.1603 ms
+2026-07-09 11:12:56.359 +03:00 [INF] HTTP GET /api/v1/projects/6/financials responded 200 in 111.8103 ms
+2026-07-09 11:12:56.379 +03:00 [INF] HTTP GET /api/v1/budgets responded 200 in 12.8720 ms
+2026-07-09 11:12:56.390 +03:00 [INF] HTTP GET /api/v1/projects/6/s-curve responded 200 in 24.6004 ms
+2026-07-09 11:12:56.410 +03:00 [INF] HTTP GET /api/v1/cost-centers responded 200 in 43.7761 ms
+2026-07-09 11:12:56.410 +03:00 [INF] HTTP GET /api/v1/projects/6/closeout-readiness responded 200 in 44.5995 ms
+2026-07-09 11:12:56.435 +03:00 [INF] HTTP GET /api/v1/projects/6/related responded 200 in 68.1747 ms
+2026-07-09 11:13:14.866 +03:00 [INF] HTTP GET /index.html responded 304 in 0.3717 ms
+2026-07-09 11:13:14.881 +03:00 [INF] HTTP GET /js/crud.js responded 304 in 0.2164 ms
+2026-07-09 11:13:14.951 +03:00 [INF] HTTP GET /api/v1/auth/microsoft/status responded 200 in 4.3474 ms
+2026-07-09 11:13:14.970 +03:00 [INF] HTTP GET /api/v1/auth/me responded 200 in 22.9346 ms
+2026-07-09 11:13:14.986 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 6.2976 ms
+2026-07-09 11:13:15.000 +03:00 [INF] HTTP GET /api/v1/projects/6/members responded 200 in 20.3553 ms
+2026-07-09 11:13:15.013 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 33.3967 ms
+2026-07-09 11:13:15.039 +03:00 [INF] HTTP GET /api/v1/projects/6 responded 200 in 62.2159 ms
+2026-07-09 11:13:15.060 +03:00 [INF] HTTP GET /api/v1/projects/6/cost-ledger responded 200 in 80.2407 ms
+2026-07-09 11:13:15.093 +03:00 [INF] HTTP GET /api/v1/projects/6/financials responded 200 in 115.4176 ms
+2026-07-09 11:13:15.113 +03:00 [INF] HTTP GET /api/v1/projects/6/s-curve responded 200 in 15.9734 ms
+2026-07-09 11:13:15.119 +03:00 [INF] HTTP GET /api/v1/budgets responded 200 in 21.8103 ms
+2026-07-09 11:13:15.139 +03:00 [INF] HTTP GET /api/v1/cost-centers responded 200 in 41.5937 ms
+2026-07-09 11:13:15.141 +03:00 [INF] HTTP GET /api/v1/projects/6/closeout-readiness responded 200 in 43.9641 ms
+2026-07-09 11:13:15.171 +03:00 [INF] HTTP GET /api/v1/projects/6/related responded 200 in 73.3259 ms
+2026-07-09 11:27:30.361 +03:00 [INF] PDF Arabic font family: Tahoma
+2026-07-09 11:27:31.689 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'ApprovalDecision'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.691 +03:00 [WRN] Entity 'ApprovalRequest' has a global query filter defined and is the required end of a relationship with the entity 'ApprovalStep'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.693 +03:00 [WRN] Entity 'Project' has a global query filter defined and is the required end of a relationship with the entity 'Baseline'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.693 +03:00 [WRN] Entity 'Boq' has a global query filter defined and is the required end of a relationship with the entity 'BoqLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.694 +03:00 [WRN] Entity 'Boq' has a global query filter defined and is the required end of a relationship with the entity 'BoqRevision'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.695 +03:00 [WRN] Entity 'Budget' has a global query filter defined and is the required end of a relationship with the entity 'BudgetLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.696 +03:00 [WRN] Entity 'ChangeOrder' has a global query filter defined and is the required end of a relationship with the entity 'ChangeOrderLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.697 +03:00 [WRN] Entity 'Client' has a global query filter defined and is the required end of a relationship with the entity 'ClientContact'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.698 +03:00 [WRN] Entity 'Contract' has a global query filter defined and is the required end of a relationship with the entity 'ContractMilestone'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.699 +03:00 [WRN] Entity 'CustodyAssignment' has a global query filter defined and is the required end of a relationship with the entity 'CustodyAssignmentProject'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.700 +03:00 [WRN] Entity 'CustodyAssignment' has a global query filter defined and is the required end of a relationship with the entity 'CustodyEntry'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.701 +03:00 [WRN] Entity 'CostCode' has a global query filter defined and is the required end of a relationship with the entity 'CustodyExpenseLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.702 +03:00 [WRN] Entity 'DailyLog' has a global query filter defined and is the required end of a relationship with the entity 'DailyLogEquipment'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.703 +03:00 [WRN] Entity 'DailyLog' has a global query filter defined and is the required end of a relationship with the entity 'DailyLogLabour'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.704 +03:00 [WRN] Entity 'Estimation' has a global query filter defined and is the required end of a relationship with the entity 'EstimationLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.705 +03:00 [WRN] Entity 'GoodsReceipt' has a global query filter defined and is the required end of a relationship with the entity 'GrnLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.706 +03:00 [WRN] Entity 'Invoice' has a global query filter defined and is the required end of a relationship with the entity 'InvoiceLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.707 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'LoginOtpChallenge'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.708 +03:00 [WRN] Entity 'MaterialRequest' has a global query filter defined and is the required end of a relationship with the entity 'MaterialRequestLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.709 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'Notification'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.710 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'PasswordHistory'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.710 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'PasswordResetToken'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.711 +03:00 [WRN] Entity 'CostCode' has a global query filter defined and is the required end of a relationship with the entity 'PoLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.712 +03:00 [WRN] Entity 'ProgressUpdate' has a global query filter defined and is the required end of a relationship with the entity 'ProgressLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.713 +03:00 [WRN] Entity 'Project' has a global query filter defined and is the required end of a relationship with the entity 'ProjectMember'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.714 +03:00 [WRN] Entity 'Quotation' has a global query filter defined and is the required end of a relationship with the entity 'QuotationLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.715 +03:00 [WRN] Entity 'Quotation' has a global query filter defined and is the required end of a relationship with the entity 'QuotationRevision'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.716 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'RefreshToken'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.717 +03:00 [WRN] Entity 'Rfq' has a global query filter defined and is the required end of a relationship with the entity 'RfqVendor'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.718 +03:00 [WRN] Entity 'Risk' has a global query filter defined and is the required end of a relationship with the entity 'RiskAction'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.719 +03:00 [WRN] Entity 'Role' has a global query filter defined and is the required end of a relationship with the entity 'RolePermission'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.720 +03:00 [WRN] Entity 'ProjectTask' has a global query filter defined and is the required end of a relationship with the entity 'TaskDependency'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.721 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'TrustedDevice'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.722 +03:00 [WRN] Entity 'Role' has a global query filter defined and is the required end of a relationship with the entity 'UserRole'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.723 +03:00 [WRN] Entity 'Vendor' has a global query filter defined and is the required end of a relationship with the entity 'VendorContact'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.724 +03:00 [WRN] Entity 'CostCode' has a global query filter defined and is the required end of a relationship with the entity 'VendorInvoiceLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:31.725 +03:00 [WRN] Entity 'VendorQuotation' has a global query filter defined and is the required end of a relationship with the entity 'VendorQuotationLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-09 11:27:32.765 +03:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-07-09 11:27:32.866 +03:00 [INF] No migrations were applied. The database is already up to date.
+2026-07-09 11:27:33.730 +03:00 [INF] Now listening on: http://0.0.0.0:5050
+2026-07-09 11:27:33.732 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-09 11:27:33.733 +03:00 [INF] Hosting environment: Development
+2026-07-09 11:27:33.734 +03:00 [INF] Content root path: D:\New G&R\src\GRC.Web
+2026-07-09 11:27:34.123 +03:00 [INF] HTTP GET /api/v1/auth/security-config responded 200 in 88.1524 ms
+2026-07-09 11:27:52.090 +03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-07-09 11:27:52.489 +03:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 519.6366 ms
+2026-07-09 11:27:52.661 +03:00 [INF] HTTP GET /api/v1/projects responded 200 in 112.5734 ms
+2026-07-09 11:33:49.974 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 401 in 5.7235 ms
+2026-07-09 11:33:49.974 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 401 in 5.7089 ms
+2026-07-09 11:33:49.974 +03:00 [INF] HTTP GET /api/v1/auth/me responded 401 in 5.7148 ms
+2026-07-09 11:33:50.019 +03:00 [INF] HTTP POST /api/v1/auth/refresh responded 401 in 39.0976 ms
+2026-07-09 11:33:50.028 +03:00 [INF] HTTP POST /api/v1/auth/logout responded 204 in 4.6057 ms
+2026-07-09 11:33:50.029 +03:00 [INF] HTTP POST /api/v1/auth/logout responded 204 in 4.4073 ms
+2026-07-09 11:33:50.029 +03:00 [INF] HTTP GET /api/v1/auth/security-config responded 200 in 5.1048 ms
+2026-07-09 11:33:50.032 +03:00 [INF] HTTP POST /api/v1/auth/logout responded 204 in 0.8721 ms
+2026-07-09 11:33:50.035 +03:00 [INF] HTTP GET /api/v1/auth/security-config responded 200 in 2.8277 ms
+2026-07-09 11:33:50.040 +03:00 [INF] HTTP GET /api/v1/auth/security-config responded 200 in 3.0757 ms
+2026-07-09 11:33:50.673 +03:00 [INF] HTTP GET /index.html responded 200 in 8.8796 ms
+2026-07-09 11:33:50.715 +03:00 [INF] HTTP GET /css/rtl.css responded 200 in 2.4305 ms
+2026-07-09 11:33:50.715 +03:00 [INF] HTTP GET /css/app.css responded 200 in 2.4304 ms
+2026-07-09 11:33:50.719 +03:00 [INF] HTTP GET /Omah/vendor/bootstrap-select/dist/css/bootstrap-select.min.css responded 200 in 0.6981 ms
+2026-07-09 11:33:50.719 +03:00 [INF] HTTP GET /Omah/icons/flaticon-1/font/flaticon-1.css responded 200 in 0.7214 ms
+2026-07-09 11:33:50.719 +03:00 [INF] HTTP GET /Omah/icons/flaticon/flaticon.css responded 200 in 0.9008 ms
+2026-07-09 11:33:50.720 +03:00 [INF] HTTP GET /images/brand/GR-logo-vertical-color.png responded 200 in 0.9469 ms
+2026-07-09 11:33:50.721 +03:00 [INF] HTTP GET /Omah/vendor/global/global.min.js responded 200 in 2.5738 ms
+2026-07-09 11:33:50.728 +03:00 [INF] HTTP GET /Omah/js/custom.min.js responded 200 in 0.4853 ms
+2026-07-09 11:33:50.728 +03:00 [INF] HTTP GET /Omah/vendor/deznav/deznav.min.js responded 200 in 0.5179 ms
+2026-07-09 11:33:50.728 +03:00 [INF] HTTP GET /Omah/vendor/bootstrap-select/dist/js/bootstrap-select.min.js responded 200 in 0.8716 ms
+2026-07-09 11:33:50.728 +03:00 [INF] HTTP GET /images/brand/GR-logo-horizontal-white.png responded 200 in 1.1759 ms
+2026-07-09 11:33:50.730 +03:00 [INF] HTTP GET /Omah/js/deznav-init.js responded 200 in 0.4744 ms
+2026-07-09 11:33:50.736 +03:00 [INF] HTTP GET /js/hub.js responded 200 in 0.6038 ms
+2026-07-09 11:33:50.736 +03:00 [INF] HTTP GET /js/analytics.js responded 200 in 0.5729 ms
+2026-07-09 11:33:50.736 +03:00 [INF] HTTP GET /js/i18n.js responded 200 in 0.5872 ms
+2026-07-09 11:33:50.744 +03:00 [INF] HTTP GET /js/app.js responded 200 in 1.0038 ms
+2026-07-09 11:33:50.745 +03:00 [INF] HTTP GET /images/brand/GR-icon-white.png responded 200 in 2.0573 ms
+2026-07-09 11:33:50.747 +03:00 [INF] HTTP GET /js/crud.js responded 200 in 11.2072 ms
+2026-07-09 11:33:50.747 +03:00 [INF] HTTP GET /Omah/vendor/chartjs/chart.bundle.min.js responded 200 in 9.2738 ms
+2026-07-09 11:33:50.749 +03:00 [INF] HTTP GET /js/gantt.js responded 200 in 0.6395 ms
+2026-07-09 11:33:50.759 +03:00 [INF] HTTP GET /Omah/css/style.css responded 200 in 46.0610 ms
+2026-07-09 11:33:50.766 +03:00 [INF] HTTP GET /Omah/icons/themify-icons/css/themify-icons.css responded 200 in 0.3751 ms
+2026-07-09 11:33:50.766 +03:00 [INF] HTTP GET /Omah/icons/material-design-iconic-font/css/materialdesignicons.min.css responded 200 in 0.8136 ms
+2026-07-09 11:33:50.766 +03:00 [INF] HTTP GET /Omah/icons/simple-line-icons/css/simple-line-icons.css responded 200 in 0.9702 ms
+2026-07-09 11:33:50.766 +03:00 [INF] HTTP GET /Omah/icons/avasta/css/style.css responded 200 in 0.3804 ms
+2026-07-09 11:33:50.767 +03:00 [INF] HTTP GET /Omah/icons/font-awesome/css/all.min.css responded 200 in 1.0708 ms
+2026-07-09 11:33:50.767 +03:00 [INF] HTTP GET /Omah/icons/line-awesome/css/line-awesome.min.css responded 200 in 0.9049 ms
+2026-07-09 11:33:50.770 +03:00 [INF] HTTP GET /Omah/vendor/perfect-scrollbar/css/perfect-scrollbar.css responded 200 in 0.5681 ms
+2026-07-09 11:33:50.772 +03:00 [INF] HTTP GET /Omah/vendor/metismenu/css/metisMenu.min.css responded 200 in 0.7769 ms
+2026-07-09 11:33:50.805 +03:00 [INF] HTTP GET /Omah/icons/font-awesome/webfonts/fa-solid-900.woff2 responded 200 in 2.1404 ms
+2026-07-09 11:33:50.856 +03:00 [INF] HTTP GET /api/v1/auth/security-config responded 200 in 5.4849 ms
+2026-07-09 11:33:50.864 +03:00 [INF] HTTP GET /api/v1/auth/microsoft/status responded 200 in 13.6514 ms
+2026-07-09 11:33:50.913 +03:00 [INF] HTTP GET /images/brand/favicon-32.png responded 200 in 0.5350 ms
+2026-07-09 11:33:52.000 +03:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 100.1753 ms
+2026-07-09 11:33:52.045 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 38.2315 ms
+2026-07-09 11:33:52.060 +03:00 [INF] HTTP GET /api/v1/clients responded 200 in 53.3898 ms
+2026-07-09 11:33:52.074 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 66.9455 ms
+2026-07-09 11:33:52.124 +03:00 [INF] HTTP GET /api/v1/users responded 200 in 60.7197 ms
+2026-07-09 11:33:52.143 +03:00 [INF] HTTP GET /api/v1/list-presets responded 200 in 13.8149 ms
+2026-07-09 11:33:52.236 +03:00 [INF] HTTP GET /api/v1/quotations responded 200 in 89.5535 ms
+2026-07-09 11:33:52.271 +03:00 [INF] HTTP GET /api/v1/approvals/stamps responded 200 in 30.6517 ms
+2026-07-09 11:33:53.228 +03:00 [INF] HTTP GET /api/v1/clients responded 200 in 5.2240 ms
+2026-07-09 11:33:53.235 +03:00 [INF] HTTP GET /api/v1/users responded 200 in 3.0500 ms
+2026-07-09 11:33:53.240 +03:00 [INF] HTTP GET /api/v1/list-presets responded 200 in 1.8655 ms
+2026-07-09 11:33:53.292 +03:00 [INF] HTTP GET /api/v1/boqs responded 200 in 48.2604 ms
+2026-07-09 11:33:53.299 +03:00 [INF] HTTP GET /api/v1/approvals/stamps responded 200 in 2.6243 ms
+2026-07-09 11:33:53.330 +03:00 [INF] HTTP GET /api/v1/boqs/2 responded 200 in 26.8753 ms
+2026-07-09 11:33:53.490 +03:00 [INF] HTTP GET /Omah/icons/font-awesome/webfonts/fa-regular-400.woff2 responded 200 in 1.0341 ms
+2026-07-09 11:33:56.252 +03:00 [INF] HTTP GET /api/v1/clients responded 200 in 3.1297 ms
+2026-07-09 11:33:56.259 +03:00 [INF] HTTP GET /api/v1/users responded 200 in 3.5989 ms
+2026-07-09 11:33:56.265 +03:00 [INF] HTTP GET /api/v1/list-presets responded 200 in 1.7474 ms
+2026-07-09 11:33:56.271 +03:00 [INF] HTTP GET /api/v1/boqs responded 200 in 3.2112 ms
+2026-07-09 11:33:56.276 +03:00 [INF] HTTP GET /api/v1/approvals/stamps responded 200 in 2.2864 ms
+2026-07-09 11:33:56.281 +03:00 [INF] HTTP GET /api/v1/boqs/11 responded 200 in 1.8196 ms
+2026-07-09 11:34:00.388 +03:00 [INF] HTTP GET /api/v1/users responded 200 in 26.1744 ms
+2026-07-09 11:34:00.397 +03:00 [INF] HTTP GET /api/v1/list-presets responded 200 in 4.3872 ms
+2026-07-09 11:34:00.408 +03:00 [INF] HTTP GET /api/v1/clients responded 200 in 7.1314 ms
+2026-07-09 11:34:00.424 +03:00 [INF] HTTP GET /api/v1/clients/1 responded 200 in 13.0014 ms
+2026-07-09 11:34:52.714 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 7.2136 ms
+2026-07-09 11:34:52.720 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 13.1786 ms
+2026-07-09 11:35:52.713 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 9.3787 ms
+2026-07-09 11:35:52.719 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 15.6200 ms
+2026-07-09 11:36:13.712 +03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-07-09 11:36:13.814 +03:00 [INF] HTTP GET /api/v1/auth/me responded 200 in 127.4507 ms
+2026-07-09 11:36:15.345 +03:00 [INF] HTTP GET /index.html responded 200 in 0.5928 ms
+2026-07-09 11:36:15.390 +03:00 [INF] HTTP GET /Omah/vendor/bootstrap-select/dist/css/bootstrap-select.min.css responded 200 in 0.5646 ms
+2026-07-09 11:36:15.394 +03:00 [INF] HTTP GET /Omah/icons/flaticon/flaticon.css responded 200 in 0.4595 ms
+2026-07-09 11:36:15.396 +03:00 [INF] HTTP GET /Omah/icons/flaticon-1/font/flaticon-1.css responded 200 in 0.6159 ms
+2026-07-09 11:36:15.401 +03:00 [INF] HTTP GET /css/app.css responded 200 in 1.1954 ms
+2026-07-09 11:36:15.404 +03:00 [INF] HTTP GET /Omah/css/style.css responded 200 in 8.2461 ms
+2026-07-09 11:36:15.407 +03:00 [INF] HTTP GET /css/rtl.css responded 200 in 0.6427 ms
+2026-07-09 11:36:15.413 +03:00 [INF] HTTP GET /images/brand/GR-logo-vertical-color.png responded 200 in 1.1457 ms
+2026-07-09 11:36:15.415 +03:00 [INF] HTTP GET /images/brand/GR-logo-horizontal-white.png responded 200 in 0.8995 ms
+2026-07-09 11:36:15.418 +03:00 [INF] HTTP GET /Omah/icons/simple-line-icons/css/simple-line-icons.css responded 200 in 0.5034 ms
+2026-07-09 11:36:15.420 +03:00 [INF] HTTP GET /Omah/icons/font-awesome/css/all.min.css responded 200 in 0.8210 ms
+2026-07-09 11:36:15.422 +03:00 [INF] HTTP GET /Omah/icons/material-design-iconic-font/css/materialdesignicons.min.css responded 200 in 0.9242 ms
+2026-07-09 11:36:15.422 +03:00 [INF] HTTP GET /Omah/icons/themify-icons/css/themify-icons.css responded 200 in 0.4005 ms
+2026-07-09 11:36:15.426 +03:00 [INF] HTTP GET /Omah/icons/avasta/css/style.css responded 200 in 0.6020 ms
+2026-07-09 11:36:15.426 +03:00 [INF] HTTP GET /Omah/icons/line-awesome/css/line-awesome.min.css responded 200 in 0.7132 ms
+2026-07-09 11:36:15.428 +03:00 [INF] HTTP GET /Omah/vendor/perfect-scrollbar/css/perfect-scrollbar.css responded 200 in 0.5675 ms
+2026-07-09 11:36:15.430 +03:00 [INF] HTTP GET /Omah/vendor/metismenu/css/metisMenu.min.css responded 200 in 0.5146 ms
+2026-07-09 11:36:15.432 +03:00 [INF] HTTP GET /Omah/vendor/global/global.min.js responded 200 in 1.1369 ms
+2026-07-09 11:36:15.433 +03:00 [INF] HTTP GET /images/brand/GR-icon-white.png responded 200 in 0.8106 ms
+2026-07-09 11:36:15.440 +03:00 [INF] HTTP GET /Omah/vendor/bootstrap-select/dist/js/bootstrap-select.min.js responded 200 in 1.0318 ms
+2026-07-09 11:36:15.441 +03:00 [INF] HTTP GET /Omah/vendor/deznav/deznav.min.js responded 200 in 0.4936 ms
+2026-07-09 11:36:15.446 +03:00 [INF] HTTP GET /Omah/js/custom.min.js responded 200 in 2.0122 ms
+2026-07-09 11:36:15.449 +03:00 [INF] HTTP GET /Omah/js/deznav-init.js responded 200 in 0.6865 ms
+2026-07-09 11:36:15.453 +03:00 [INF] HTTP GET /Omah/vendor/chartjs/chart.bundle.min.js responded 200 in 3.1754 ms
+2026-07-09 11:36:15.456 +03:00 [INF] HTTP GET /js/i18n.js responded 200 in 1.1695 ms
+2026-07-09 11:36:15.459 +03:00 [INF] HTTP GET /js/crud.js responded 200 in 1.4139 ms
+2026-07-09 11:36:15.460 +03:00 [INF] HTTP GET /js/hub.js responded 200 in 0.5649 ms
+2026-07-09 11:36:15.464 +03:00 [INF] HTTP GET /js/analytics.js responded 200 in 1.9639 ms
+2026-07-09 11:36:15.466 +03:00 [INF] HTTP GET /js/gantt.js responded 200 in 0.8718 ms
+2026-07-09 11:36:15.468 +03:00 [INF] HTTP GET /Omah/icons/font-awesome/webfonts/fa-solid-900.woff2 responded 200 in 1.5530 ms
+2026-07-09 11:36:15.473 +03:00 [INF] HTTP GET /js/app.js responded 200 in 0.6852 ms
+2026-07-09 11:36:15.529 +03:00 [INF] HTTP GET /api/v1/auth/microsoft/status responded 200 in 5.2329 ms
+2026-07-09 11:36:15.547 +03:00 [INF] HTTP GET /api/v1/auth/me responded 200 in 23.7438 ms
+2026-07-09 11:36:15.615 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 32.4969 ms
+2026-07-09 11:36:15.630 +03:00 [INF] HTTP GET /api/v1/users responded 200 in 47.0168 ms
+2026-07-09 11:36:15.633 +03:00 [INF] HTTP GET /images/brand/favicon-32.png responded 200 in 0.5916 ms
+2026-07-09 11:36:15.638 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 12.7139 ms
+2026-07-09 11:36:15.647 +03:00 [INF] HTTP GET /api/v1/list-presets responded 200 in 6.0371 ms
+2026-07-09 11:36:15.663 +03:00 [INF] HTTP GET /api/v1/clients responded 200 in 11.0401 ms
+2026-07-09 11:36:15.678 +03:00 [INF] HTTP GET /api/v1/clients/1 responded 200 in 7.6911 ms
+2026-07-09 11:36:15.858 +03:00 [INF] HTTP GET /Omah/icons/font-awesome/webfonts/fa-regular-400.woff2 responded 200 in 0.6225 ms
+2026-07-09 11:37:15.709 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 2.1203 ms
+2026-07-09 11:37:15.710 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 2.9332 ms
+2026-07-09 11:37:51.173 +03:00 [INF] HTTP GET /api/v1/auth/me responded 200 in 26.8189 ms

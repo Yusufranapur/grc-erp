@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G&amp;R Enterprise — Updating</title>
+<style>
+  :root { --blue:#2E7BF6; --navy:#0A2540; --sky:#7fb2ff; --amber:#f5b942; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; }
+  body {
+    font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+    background:radial-gradient(1200px 700px at 50% -10%, #12335c 0%, var(--navy) 55%, #061a30 100%);
+    color:#eaf2ff; display:flex; align-items:center; justify-content:center; overflow:hidden;
+  }
+  /* drifting star-dust background */
+  .dust { position:fixed; inset:0; pointer-events:none; }
+  .dust i { position:absolute; width:4px; height:4px; border-radius:50%; background:rgba(127,178,255,.35); animation:float 14s linear infinite; }
+  .dust i:nth-child(1){left:8%;  top:82%; animation-delay:0s;}
+  .dust i:nth-child(2){left:22%; top:95%; animation-delay:2.5s; width:3px;height:3px;}
+  .dust i:nth-child(3){left:38%; top:88%; animation-delay:5s;}
+  .dust i:nth-child(4){left:57%; top:97%; animation-delay:1.2s; width:5px;height:5px;}
+  .dust i:nth-child(5){left:72%; top:85%; animation-delay:6.4s;}
+  .dust i:nth-child(6){left:88%; top:93%; animation-delay:3.8s; width:3px;height:3px;}
+  @keyframes float { from{transform:translateY(0);opacity:0;} 12%{opacity:1;} 88%{opacity:1;} to{transform:translateY(-92vh);opacity:0;} }
+
+  .card {
+    text-align:center; padding:56px 64px; max-width:620px; width:92%;
+    background:rgba(255,255,255,.045); border:1px solid rgba(127,178,255,.18);
+    border-radius:22px; backdrop-filter:blur(6px);
+    box-shadow:0 26px 70px rgba(0,0,0,.45);
+    animation:pop .7s cubic-bezier(.2,.9,.3,1.2) both;
+  }
+  @keyframes pop { from{transform:translateY(22px) scale(.96);opacity:0;} to{transform:none;opacity:1;} }
+
+  .brand { font-size:1.9rem; font-weight:700; letter-spacing:.4px; margin-top:22px; }
+  .brand b { color:var(--sky); }
+  .tag { color:#9db8dd; font-size:.83rem; margin-top:4px; letter-spacing:2.4px; text-transform:uppercase; }
+
+  /* ── the crane ── */
+  .scene { width:280px; height:190px; margin:0 auto; }
+  .crane-arm   { animation:arm 6s ease-in-out infinite; transform-origin:150px 52px; }
+  .hook-line   { animation:cable 6s ease-in-out infinite; transform-origin:222px 52px; }
+  .block       { animation:cable 6s ease-in-out infinite; transform-origin:222px 52px; }
+  @keyframes arm   { 0%,100%{transform:rotate(0deg);} 50%{transform:rotate(-7deg);} }
+  @keyframes cable { 0%,100%{transform:translateY(0);}  50%{transform:translateY(46px);} }
+  .blink { animation:blink 1.6s ease-in-out infinite; }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.15;} }
+  .built i { display:inline-block; }
+
+  h1 { font-size:1.35rem; font-weight:600; margin-top:26px; }
+  .ar { font-size:1.12rem; color:#c9dcf8; margin-top:8px; direction:rtl; }
+  .note { color:#8fa9cc; font-size:.85rem; margin-top:18px; }
+
+  /* progress shimmer */
+  .bar { height:6px; width:78%; margin:26px auto 0; border-radius:99px; background:rgba(127,178,255,.15); overflow:hidden; }
+  .bar span {
+    display:block; height:100%; width:38%; border-radius:99px;
+    background:linear-gradient(90deg, var(--blue), var(--sky), var(--blue));
+    animation:slide 1.9s ease-in-out infinite;
+  }
+  @keyframes slide { 0%{transform:translateX(-110%);} 100%{transform:translateX(300%);} }
+
+  .dots::after { content:""; animation:dots 1.8s steps(4,end) infinite; }
+  @keyframes dots { 0%{content:"";} 25%{content:".";} 50%{content:"..";} 75%{content:"...";} }
+</style>
+</head>
+<body>
+  <div class="dust"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <div class="card">
+    <!-- animated construction crane -->
+    <svg class="scene" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- ground -->
+      <rect x="10" y="182" width="280" height="4" rx="2" fill="#1d3f6b"/>
+      <!-- finished building (left) -->
+      <g class="built">
+        <rect x="30" y="120" width="64" height="62" rx="3" fill="#15335b"/>
+        <rect x="38" y="128" width="12" height="10" fill="#7fb2ff" opacity=".85"/>
+        <rect x="56" y="128" width="12" height="10" fill="#7fb2ff" opacity=".5"/>
+        <rect x="74" y="128" width="12" height="10" fill="#7fb2ff" opacity=".85"/>
+        <rect x="38" y="146" width="12" height="10" fill="#7fb2ff" opacity=".5"/>
+        <rect x="56" y="146" width="12" height="10" class="blink" fill="#f5b942"/>
+        <rect x="74" y="146" width="12" height="10" fill="#7fb2ff" opacity=".6"/>
+        <rect x="38" y="164" width="12" height="10" fill="#7fb2ff" opacity=".8"/>
+        <rect x="56" y="164" width="12" height="10" fill="#7fb2ff" opacity=".4"/>
+        <rect x="74" y="164" width="12" height="10" class="blink" fill="#7fb2ff" opacity=".9"/>
+      </g>
+      <!-- building under construction (right, receives the block) -->
+      <rect x="196" y="152" width="52" height="30" rx="2" fill="#15335b"/>
+      <rect x="203" y="159" width="10" height="8"  fill="#7fb2ff" opacity=".6"/>
+      <rect x="221" y="159" width="10" height="8"  fill="#7fb2ff" opacity=".35"/>
+      <rect x="203" y="171" width="10" height="8"  fill="#7fb2ff" opacity=".4"/>
+      <rect x="221" y="171" width="10" height="8"  class="blink" fill="#f5b942"/>
+      <!-- crane mast -->
+      <rect x="144" y="52" width="12" height="130" fill="#2E7BF6"/>
+      <path d="M144 182 l-14 0 26 -18 0 18 z" fill="#2E7BF6" opacity=".7"/>
+      <!-- crane arm + counterweight -->
+      <g class="crane-arm">
+        <rect x="98" y="46" width="132" height="10" rx="3" fill="#3d87f7"/>
+        <rect x="96" y="42" width="20" height="18" rx="2" fill="#0f2c50" stroke="#3d87f7" stroke-width="2"/>
+        <path d="M150 46 L172 30 L196 46" fill="none" stroke="#3d87f7" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="150" cy="51" r="6" fill="#f5b942"/>
+      </g>
+      <!-- cable + hook + block (descends) -->
+      <g class="hook-line">
+        <line x1="222" y1="56" x2="222" y2="92" stroke="#9db8dd" stroke-width="2"/>
+        <path d="M222 92 q0 8 7 8" fill="none" stroke="#9db8dd" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g class="block">
+        <rect x="206" y="100" width="32" height="20" rx="3" fill="#f5b942"/>
+        <rect x="206" y="100" width="32" height="6" rx="3" fill="#ffd27a"/>
+      </g>
+    </svg>
+
+    <div class="brand">G&amp;R <b>Enterprise</b></div>
+    <div class="tag">Mashayekh Al Mubarkya</div>
+
+    <h1><span class="dots">We're installing an upgrade</span></h1>
+    <div class="ar">جاري تحديث النظام... سنعود خلال دقيقة</div>
+
+    <div class="bar"><span></span></div>
+    <p class="note">This page refreshes automatically — no need to do anything.</p>
+  </div>
+
+<script>
+  // Poll until the app answers again, then send the user straight back in.
+  (function () {
+    if (location.search.indexOf("preview") !== -1) return; // design-preview mode: no polling
+    function check() {
+      fetch("/", { cache: "no-store" })
+        .then(function (r) { if (r.ok) location.reload(); else setTimeout(check, 4000); })
+        .catch(function () { setTimeout(check, 4000); });
+    }
+    setTimeout(check, 5000);
+  })();
+</script>
+</body>
+</html>

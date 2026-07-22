@@ -1,0 +1,24 @@
+# ── build output ──
+[Bb]in/
+[Oo]bj/
+*.user
+.vs/
+
+# ── SECRETS — never commit ──
+# Real production configuration (JWT signing key, cipher key, connection string).
+deploy/appsettings.Production.json
+# Apple review runbook — contains a live production account credential.
+deploy/apple-review/
+# Any stray key material
+*.p8
+*.pfx
+*.pem
+secrets/
+
+# ── local/per-user tooling ──
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+
+# ── OS noise ──
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,96 @@
+[FIXED] 1. (HIGH) Goods-receipt StockTxn rows store RefId = 0 (broken traceability / wrong stock provenance)
+        ProcurementDocsController.cs @ GoodsReceiptsController.Create, line 142 (inside the foreach over input.Lines)
+        fix: Capture the receipt id after it is saved. Either (a) split the work: add `g`, call `await _db.SaveChangesAsync(ct)` first, then build/add the StockTxn rows using the now-populated `g.Id` and save again; or (b) buffer the StockTxn definitions in a list and set 
+
+[FIXED] 2. (HIGH) Vendor-invoice over-billing 3-way match counts rejected/draft invoice lines
+        VendorInvoicesController.cs @ Create lines 70-72 (and FromPo 'remaining' calc lines 90-92)
+        fix: Join VendorInvoiceLine to its parent VendorInvoice and exclude non-active statuses from the prior-quantity sum, e.g. only count lines whose parent invoice Status is Approved (or Approved/Submitted/UnderReview), and exclude Rejected/Cancelled/Returned. Apply th
+
+[FIXED] 3. (HIGH) EquipmentCost accepts a CostCode that belongs to a different project (cross-project ledger corruption)
+        EquipmentCostController.cs @ Create (line 57) and Update (line 73)
+        fix: In both Create and Update, replace the cost-code existence check with a project-scoped one matching the Expenses/Custody pattern: `if (!await _db.Set<CostCode>().AnyAsync(c => c.Id == input.CostCodeId && (c.ProjectId == input.ProjectId || c.ProjectId == null),
+
+[FIXED] 4. (HIGH) Equipment allocation/utilization/fuel/maintenance/request list endpoints bypass project scoping (IDOR)
+        EquipmentAllocationsController.cs @ EquipmentAllocationsController.List (lines 33-41), EquipmentUtilizationController.List (13
+        fix: Inject IProjectScope into each of these controllers and add the same guard used by EquipmentCostController.List before counting/paging, e.g. for the allocations query: `if (!_scope.IsAdmin) { var ids = await _scope.VisibleProjectIdsAsync(ct); query = query.Whe
+
+[FIXED] 5. (HIGH) Deleting a Risk that has Actions throws an FK violation (Restrict cascade, children not loaded)
+        RisksController.cs @ Delete (lines 85-92)
+        fix: Load Actions and clear/remove them before deleting: var r = await _db.Set<Risk>().Include(x => x.Actions).FirstOrDefaultAsync(...); r.Actions.Clear(); _db.Set<Risk>().Remove(r); before SaveChanges (or RemoveRange r.Actions), or model the Risk->Actions FK as De
+
+[FIXED] 6. (HIGH) Custody /approve accepts Draft status, bypassing mandatory over-budget manager routing
+        CustodyController.cs @ CustodyTransactionsController.Approve, line 146 (guard) and lines 152-160
+        fix: Remove DocumentStatus.Draft from the allowed set in the Approve guard so only Submitted/UnderReview transactions can be approved (matching the Expense/ChangeOrder controllers). Additionally, in the legacy single-step branch, reject finalization when t.BudgetEx
+
+[FIXED] 7. (HIGH) Invoice can be financially recalculated while in approval or after payments are recorded
+        InvoicesController.cs @ Update, lines 89-98 (only blocks Approved); Recalc lines 33-51
+        fix: In Update, also reject when Status is not Draft/Returned (i.e. block editing once Submitted), and reject when any Payment exists for the invoice (await _db.Set<Payment>().AnyAsync(p => p.InvoiceId == id)). At minimum, after Recalc validate that NetPayable >= s
+
+[FIXED] 8. (MEDIUM) Editing a BOQ that has a downstream quotation/estimation crashes with DbUpdateException (500)
+        BoqController.cs @ Update (lines 72-84) via ApplyLines (lines 30-40), specifically b.Lines.Clear() at line 32
+        fix: Stop clear-and-readd when lines are referenced. Either (a) diff-update existing BoqLine rows by ItemNo/Id so referenced rows keep their identity (update Description/Qty/Rate in place, only add/remove truly new/removed lines), or (b) before clearing, repoint or
+
+[OPEN]  9. (MEDIUM) BOQ Update sets InquiryId to an unvalidated (possibly non-existent) inquiry → 500
+        BoqController.cs @ Update (lines 78-80)
+        fix: Mirror Create: load the inquiry first and return BadRequest(new ProblemDetails { Title = "Select a valid inquiry" }) when it is null, before assigning InquiryId/ClientId. e.g. var inq = await _db.Set<Inquiry>().FirstOrDefaultAsync(...); if (inq is null) return
+
+[OPEN]  10. (MEDIUM) Deleting a BOQ/Quotation/Estimation orphans its line rows and ignores downstream references
+        BoqController.cs @ BoqController.Delete (lines 86-94); same pattern in EstimationsController.Delete (76-84) a
+        fix: Before removing, guard against downstream references (e.g. for BOQ: if (await _db.Set<Quotation>().AnyAsync(x => x.BoqId == id, ct) || await _db.Set<Estimation>().AnyAsync(x => x.BoqId == id, ct)) return BadRequest('Cannot delete a BOQ that has quotations or e
+
+[OPEN]  11. (MEDIUM) VendorInvoice.Update bypasses the over-billing 3-way match
+        VendorInvoicesController.cs @ Update, lines 102-111
+        fix: Move the 3-way match validation into a shared helper and invoke it from Update as well as Create, excluding the invoice being edited from the 'prior' sum (since its own old lines are being replaced) and excluding rejected/cancelled invoices per bug #2.
+
+[FIXED] 12. (MEDIUM) MaterialConsumption.Approve allows self-approval and negative on-hand stock
+        FIXED 2026-06-29: injected ICurrentUser; Approve now blocks self-approval (Sod.BlocksSelfApproval → 403) and rejects (400) when quantity exceeds current on-hand (Σ In/TransferIn/Adjust − Σ Out/TransferOut), checked before the status mutation. Project-scope/IDOR part already fixed in the scope sweep. Verified live (400 insufficient-stock, no 500).
+        InventoryOpsController.cs @ MaterialConsumptionController.Approve, lines 75-90
+        fix: Before posting, (1) add `if (Sod.BlocksSelfApproval(_current, c.CreatedById)) return StatusCode(403, ...)` to require a different approver; and (2) compute current on-hand for (c.MaterialId, c.WarehouseId) from StockTxn (sum of In/TransferIn/Adjust minus Out/T
+
+[OPEN]  13. (MEDIUM) WBS roll-up accepts unbounded/negative Weightage and PercentComplete, corrupting persisted project progress
+        ProjectOpsController.cs @ ProjectTasksController.Create (line 155), Update (lines 175-176); roll-up math RolledUp/Pr
+        fix: Validate on write: reject or clamp Weightage to a non-negative range (e.g. Weightage >= 0, return BadRequest otherwise) and clamp PercentComplete to [0,100] before saving (PercentComplete = Math.Clamp(input.PercentComplete, 0m, 100m)). At minimum guard the den
+
+[FIXED] 14. (MEDIUM) RFI Update allows reassigning to any/non-existent project with no existence or scope check (IDOR / integrity)
+        FIXED 2026-06-29 as part of the project-scope IDOR sweep: RFI Update (and all reassign-target Updates) now validate the existing record AND the target project are visible to non-admins.
+        RfiController.cs @ Update (lines 60-68)
+        fix: In Update, validate the target project the same way Create does (await _db.Set<Project>().AnyAsync(p => p.Id == i.ProjectId)) and, for non-admins, verify i.ProjectId is in _scope.VisibleProjectIdsAsync() before assigning; otherwise return BadRequest/Forbid. Th
+
+[OPEN]  15. (MEDIUM) Payments accepted against non-approved or rejected invoices
+        CollectionsController.cs @ PaymentsController.Create, lines 39-48
+        fix: After loading the invoice, reject when inv.Status != DocumentStatus.Approved (e.g. return BadRequest 'Payments can only be recorded against an approved invoice').
+
+[FIXED] 16. (MEDIUM) No project-scope (IDOR) check when creating a payment
+        FIXED 2026-06-29: parent-scope guards added to Payment/RetentionRelease/Advance/VendorPayment/GoodsReceipt/Invoice creates — the parent (or target project) must be visible to a non-admin.
+        CollectionsController.cs @ PaymentsController.Create, lines 38-48
+        fix: In Create, after loading the invoice, enforce scope for non-admins: if (!_scope.IsAdmin) { var ids = await _scope.VisibleProjectIdsAsync(ct); if (!ids.Contains(inv.ProjectId)) return Forbid/NotFound; }. Apply the same guard to RetentionRelease and Advance crea
+
+[OPEN]  17. (MEDIUM) Missing negative/zero amount validation on financial create endpoints
+        ExpensesController.cs @ Expenses.Create line 96; Custody Txn.Create line 106; CustodyAccounts.Create line 42 and R
+        fix: Add explicit guards rejecting amounts <= 0 (or < 0 where zero is allowed) at the top of each Create/Update: Expense.Amount, CustodyTransaction.Amount, CustodyAccount.AmountIssued, Replenish.Amount, Payment.Amount, Advance.Amount, RetentionRelease.Amount, and e
+
+[FIXED] 18. (MEDIUM) IDOR: GET-by-id detail endpoints bypass the project-scope filter applied to List
+        FIXED 2026-06-29 (comprehensive 3-pass sweep, ~26 controllers / 165 guards, 4 verification workflows). Every project-bearing single-record endpoint (GET-by-id, List, Create, Update, Delete, Submit, non-engine Approve/Reject + legacy fallbacks) is now membership-scoped (NotFound on failure); IProjectScope injected into the 9 controllers that lacked it; engine-routed Approve/Reject left cross-project by design. See CHANGELOG 2026-06-29 + BUSINESS_LOGIC §7. NOTE: #12 (MaterialConsumption) got its IDOR/scope guard here, but its self-approval(SoD)+negative-stock parts remain OPEN.
+        PurchaseOrdersController.cs, EquipmentCostController.cs, RfiController.cs, DailyLogsController.cs, RisksController.cs @ PurchaseOrdersController.Get (lines 58-63), EquipmentCostController.Get (45-50), RfiContro
+        fix: Add a project-access guard at the top of each Get(id) handler before returning the entity. Mirror ProjectsController.CanAccess: after loading the entity, if `!_scope.IsAdmin` confirm `(await _scope.VisibleProjectIdsAsync(ct)).Contains(entity.ProjectId)`, else 
+
+[OPEN]  19. (LOW) Estimation can be edited after approval (no status guard) and BoqId is not revalidated on Update
+        EstimationsController.cs @ Update (lines 65-74)
+        fix: Add a status guard at the top of Update: if (e.Status == DocumentStatus.Approved) return BadRequest(new ProblemDetails { Title = "An approved estimation cannot be edited" }); and validate the BOQ before assigning: if (!await _db.Set<Boq>().AnyAsync(b => b.Id =
+
+[OPEN]  20. (LOW) Submitted EquipmentCost can be edited after its approval request is routed, decoupling routed amount from posted amount
+        EquipmentCostController.cs @ Update (lines 67-77) vs Submit/RouteAsync (lines 89-98)
+        fix: Restrict edits to non-in-flight states, e.g. `if (e.Status is not (DocumentStatus.Draft or DocumentStatus.Returned)) return BadRequest(new ProblemDetails { Title = "Only a draft or returned equipment cost can be edited" });`, or re-route/recompute the approval
+
+[OPEN]  21. (LOW) Daily-log labour/equipment accept negative HeadCount and Hours
+        DailyLogsController.cs @ ApplyLines (lines 33-39)
+        fix: Reject or floor negatives: validate HeadCount >= 0 and Hours >= 0 in Create/Update (return BadRequest), or clamp with Math.Max(0, ...) when building DailyLogLabour/DailyLogEquipment.
+
+[OPEN]  22. (LOW) Advance recovery draws against an arbitrary advance with no recovery-cap or single-advance validation
+        InvoicesController.cs @ Move (approval path), lines 124-131
+        fix: Aggregate outstanding across all of the project's advances (or require the invoice/UI to specify which AdvancePayment to recover against), validate AdvanceRecoveredThisPeriod against total outstanding and against RecoveryPct of this period's billing, and distr
+
+[OPEN]  23. (LOW) Payment 'received'/'billed' basis differs between Analytics and ProjectFinancials
+        ProjectFinancials.cs @ AnalyticsController Portfolio l.49 / ar-aging l.96 / cash-flow l.131 (filter Payment.Statu
+        fix: Pick one basis and apply it everywhere. Recommended: add `&& x.Status == DocumentStatus.Approved` to ProjectFinancials.ReceivedAsync (and the inline Payment sums in ProjectsController.Financials/SCurve) so every screen reports collected cash on the same Approv
+

@@ -1,0 +1,20 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "grc",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "src/GRC.Web", "--no-launch-profile", "--no-build"],
+      "port": 5050,
+      "env": { "ASPNETCORE_URLS": "http://0.0.0.0:5050", "ASPNETCORE_ENVIRONMENT": "Development" }
+    },
+    {
+      "name": "grc-preview",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "src/GRC.Web", "--no-launch-profile", "--no-build"],
+      "port": 5098,
+      "autoPort": false,
+      "env": { "ASPNETCORE_URLS": "http://localhost:5098", "ASPNETCORE_ENVIRONMENT": "Development" }
+    }
+  ]
+}

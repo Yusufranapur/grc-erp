@@ -1,0 +1,6 @@
+@GRC.Web_HostAddress = http://localhost:5073
+
+GET {{GRC.Web_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

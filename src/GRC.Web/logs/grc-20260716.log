@@ -1,0 +1,377 @@
+2026-07-16 10:58:39.645 +03:00 [INF] PDF Arabic font family: Tahoma
+2026-07-16 10:58:41.110 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'ApprovalDecision'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.112 +03:00 [WRN] Entity 'ApprovalRequest' has a global query filter defined and is the required end of a relationship with the entity 'ApprovalStep'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.114 +03:00 [WRN] Entity 'Project' has a global query filter defined and is the required end of a relationship with the entity 'Baseline'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.114 +03:00 [WRN] Entity 'Boq' has a global query filter defined and is the required end of a relationship with the entity 'BoqLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.114 +03:00 [WRN] Entity 'Boq' has a global query filter defined and is the required end of a relationship with the entity 'BoqRevision'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.114 +03:00 [WRN] Entity 'Budget' has a global query filter defined and is the required end of a relationship with the entity 'BudgetLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.114 +03:00 [WRN] Entity 'ChangeOrder' has a global query filter defined and is the required end of a relationship with the entity 'ChangeOrderLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.114 +03:00 [WRN] Entity 'Client' has a global query filter defined and is the required end of a relationship with the entity 'ClientContact'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.114 +03:00 [WRN] Entity 'Contract' has a global query filter defined and is the required end of a relationship with the entity 'ContractMilestone'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.114 +03:00 [WRN] Entity 'CustodyAssignment' has a global query filter defined and is the required end of a relationship with the entity 'CustodyAssignmentProject'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.114 +03:00 [WRN] Entity 'CustodyAssignment' has a global query filter defined and is the required end of a relationship with the entity 'CustodyEntry'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.114 +03:00 [WRN] Entity 'CostCode' has a global query filter defined and is the required end of a relationship with the entity 'CustodyExpenseLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.114 +03:00 [WRN] Entity 'DailyLog' has a global query filter defined and is the required end of a relationship with the entity 'DailyLogEquipment'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.114 +03:00 [WRN] Entity 'DailyLog' has a global query filter defined and is the required end of a relationship with the entity 'DailyLogLabour'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.114 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'DeviceToken'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.114 +03:00 [WRN] Entity 'Estimation' has a global query filter defined and is the required end of a relationship with the entity 'EstimationLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.114 +03:00 [WRN] Entity 'GoodsReceipt' has a global query filter defined and is the required end of a relationship with the entity 'GrnLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.114 +03:00 [WRN] Entity 'Invoice' has a global query filter defined and is the required end of a relationship with the entity 'InvoiceLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'LoginOtpChallenge'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'MaterialRequest' has a global query filter defined and is the required end of a relationship with the entity 'MaterialRequestLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'MobileDevice'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'Notification'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'PasswordHistory'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'PasswordResetToken'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'CostCode' has a global query filter defined and is the required end of a relationship with the entity 'PoLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'ProgressUpdate' has a global query filter defined and is the required end of a relationship with the entity 'ProgressLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'Project' has a global query filter defined and is the required end of a relationship with the entity 'ProjectMember'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'Quotation' has a global query filter defined and is the required end of a relationship with the entity 'QuotationLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'Quotation' has a global query filter defined and is the required end of a relationship with the entity 'QuotationRevision'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'RefreshToken'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'Rfq' has a global query filter defined and is the required end of a relationship with the entity 'RfqClarification'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'Rfq' has a global query filter defined and is the required end of a relationship with the entity 'RfqLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'Rfq' has a global query filter defined and is the required end of a relationship with the entity 'RfqRecommendation'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'Rfq' has a global query filter defined and is the required end of a relationship with the entity 'RfqVendor'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'Risk' has a global query filter defined and is the required end of a relationship with the entity 'RiskAction'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'Role' has a global query filter defined and is the required end of a relationship with the entity 'RolePermission'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'SiteSurvey' has a global query filter defined and is the required end of a relationship with the entity 'SurveyChecklistItem'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'SiteSurvey' has a global query filter defined and is the required end of a relationship with the entity 'SurveyMeasurement'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'ProjectTask' has a global query filter defined and is the required end of a relationship with the entity 'TaskDependency'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'TrustedDevice'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'Role' has a global query filter defined and is the required end of a relationship with the entity 'UserRole'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'Vendor' has a global query filter defined and is the required end of a relationship with the entity 'VendorContact'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'CostCode' has a global query filter defined and is the required end of a relationship with the entity 'VendorInvoiceLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:41.115 +03:00 [WRN] Entity 'VendorQuotation' has a global query filter defined and is the required end of a relationship with the entity 'VendorQuotationLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 10:58:42.288 +03:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-07-16 10:58:42.435 +03:00 [INF] No migrations were applied. The database is already up to date.
+2026-07-16 10:58:43.398 +03:00 [INF] Now listening on: http://localhost:5098
+2026-07-16 10:58:43.399 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-16 10:58:43.399 +03:00 [INF] Hosting environment: Development
+2026-07-16 10:58:43.399 +03:00 [INF] Content root path: D:\New G&R\src\GRC.Web
+2026-07-16 10:58:43.561 +03:00 [INF] HTTP GET /favicon.ico responded 401 in 37.7750 ms
+2026-07-16 10:58:43.561 +03:00 [INF] HTTP HEAD /index.html responded 200 in 35.2929 ms
+2026-07-16 10:58:43.594 +03:00 [INF] HTTP GET /index.html responded 200 in 13.7044 ms
+2026-07-16 10:58:43.633 +03:00 [INF] HTTP GET /Omah/vendor/bootstrap-select/dist/css/bootstrap-select.min.css responded 200 in 1.5138 ms
+2026-07-16 10:58:43.633 +03:00 [INF] HTTP GET /Omah/icons/flaticon-1/font/flaticon-1.css responded 200 in 1.4364 ms
+2026-07-16 10:58:43.633 +03:00 [INF] HTTP GET /Omah/icons/flaticon/flaticon.css responded 200 in 1.5131 ms
+2026-07-16 10:58:43.641 +03:00 [INF] HTTP GET /css/rtl.css responded 200 in 0.8213 ms
+2026-07-16 10:58:43.641 +03:00 [INF] HTTP GET /css/app.css responded 200 in 0.9119 ms
+2026-07-16 10:58:43.645 +03:00 [INF] HTTP GET /images/brand/GR-logo-horizontal-white.png responded 200 in 1.4177 ms
+2026-07-16 10:58:43.650 +03:00 [INF] HTTP GET /images/brand/GR-logo-vertical-color.png responded 200 in 5.9578 ms
+2026-07-16 10:58:43.652 +03:00 [INF] HTTP GET /Omah/css/style.css responded 200 in 12.1529 ms
+2026-07-16 10:58:43.656 +03:00 [INF] HTTP GET /Omah/vendor/bootstrap-select/dist/js/bootstrap-select.min.js responded 200 in 0.9633 ms
+2026-07-16 10:58:43.657 +03:00 [INF] HTTP GET /Omah/vendor/global/global.min.js responded 200 in 1.5568 ms
+2026-07-16 10:58:43.671 +03:00 [INF] HTTP GET /Omah/icons/simple-line-icons/css/simple-line-icons.css responded 200 in 0.9071 ms
+2026-07-16 10:58:43.671 +03:00 [INF] HTTP GET /Omah/icons/material-design-iconic-font/css/materialdesignicons.min.css responded 200 in 1.1218 ms
+2026-07-16 10:58:43.671 +03:00 [INF] HTTP GET /Omah/icons/font-awesome/css/all.min.css responded 200 in 1.3818 ms
+2026-07-16 10:58:43.676 +03:00 [INF] HTTP GET /Omah/icons/themify-icons/css/themify-icons.css responded 200 in 0.8717 ms
+2026-07-16 10:58:43.680 +03:00 [INF] HTTP GET /Omah/icons/avasta/css/style.css responded 200 in 0.7509 ms
+2026-07-16 10:58:43.680 +03:00 [INF] HTTP GET /Omah/icons/line-awesome/css/line-awesome.min.css responded 200 in 1.0462 ms
+2026-07-16 10:58:43.684 +03:00 [INF] HTTP GET /Omah/vendor/perfect-scrollbar/css/perfect-scrollbar.css responded 200 in 0.9036 ms
+2026-07-16 10:58:43.684 +03:00 [INF] HTTP GET /Omah/js/custom.min.js responded 200 in 0.6722 ms
+2026-07-16 10:58:43.684 +03:00 [INF] HTTP GET /Omah/vendor/deznav/deznav.min.js responded 200 in 0.7480 ms
+2026-07-16 10:58:43.684 +03:00 [INF] HTTP GET /Omah/vendor/metismenu/css/metisMenu.min.css responded 200 in 0.8633 ms
+2026-07-16 10:58:43.689 +03:00 [INF] HTTP GET /Omah/js/deznav-init.js responded 200 in 0.8463 ms
+2026-07-16 10:58:43.690 +03:00 [INF] HTTP GET /Omah/vendor/chartjs/chart.bundle.min.js responded 200 in 1.2634 ms
+2026-07-16 10:58:43.704 +03:00 [INF] HTTP GET /js/i18n.js responded 200 in 0.8536 ms
+2026-07-16 10:58:43.704 +03:00 [INF] HTTP GET /js/custody.js responded 200 in 0.7244 ms
+2026-07-16 10:58:43.705 +03:00 [INF] HTTP GET /js/crud.js responded 200 in 1.5722 ms
+2026-07-16 10:58:43.769 +03:00 [INF] HTTP GET /js/rfq.js responded 200 in 0.8692 ms
+2026-07-16 10:58:43.769 +03:00 [INF] HTTP GET /js/clients.js responded 200 in 0.8376 ms
+2026-07-16 10:58:43.783 +03:00 [INF] HTTP GET /js/analytics.js responded 200 in 0.8225 ms
+2026-07-16 10:58:43.783 +03:00 [INF] HTTP GET /js/hub.js responded 200 in 0.8760 ms
+2026-07-16 10:58:43.783 +03:00 [INF] HTTP GET /Omah/icons/font-awesome/webfonts/fa-solid-900.woff2 responded 200 in 1.3468 ms
+2026-07-16 10:58:43.791 +03:00 [INF] HTTP GET /js/gantt.js responded 200 in 0.8743 ms
+2026-07-16 10:58:43.791 +03:00 [INF] HTTP GET /js/site-survey.js responded 200 in 1.0054 ms
+2026-07-16 10:58:43.791 +03:00 [INF] HTTP GET /js/app.js responded 200 in 0.9837 ms
+2026-07-16 10:58:43.805 +03:00 [INF] HTTP GET /images/brand/GR-icon-white.png responded 200 in 1.3808 ms
+2026-07-16 10:58:43.830 +03:00 [INF] HTTP GET /images/brand/favicon-32.png responded 200 in 0.8992 ms
+2026-07-16 10:58:43.872 +03:00 [INF] HTTP GET /api/v1/auth/security-config responded 200 in 65.1982 ms
+2026-07-16 10:58:43.872 +03:00 [INF] HTTP GET /api/v1/auth/microsoft/status responded 200 in 65.1991 ms
+2026-07-16 10:58:48.248 +03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-07-16 10:58:48.721 +03:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 587.5812 ms
+2026-07-16 10:58:48.943 +03:00 [INF] HTTP GET /api/v1/purchase-orders responded 200 in 198.5047 ms
+2026-07-16 10:59:02.999 +03:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 116.5281 ms
+2026-07-16 10:59:03.384 +03:00 [INF] HTTP POST /api/v1/vendor-invoices/from-po/1 responded 200 in 363.3984 ms
+2026-07-16 10:59:13.532 +03:00 [INF] Firebase push: initialized for project gnr-enterprise.
+2026-07-16 10:59:32.696 +03:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 81.2059 ms
+2026-07-16 10:59:32.718 +03:00 [INF] HTTP DELETE /api/v1/vendor-invoices/3 responded 403 in 2.1230 ms
+2026-07-16 11:03:18.356 +03:00 [INF] HTTP GET /api/mobile/v1/version responded 200 in 271.0320 ms
+2026-07-16 11:03:18.919 +03:00 [INF] HTTP POST /api/mobile/v1/auth/refresh responded 401 in 274.8328 ms
+2026-07-16 11:04:00.058 +03:00 [INF] HTTP POST /api/mobile/v1/auth/login responded 200 in 1677.8187 ms
+2026-07-16 11:04:01.367 +03:00 [INF] HTTP GET /api/mobile/v1/devices responded 200 in 175.5198 ms
+2026-07-16 11:04:01.573 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 393.5926 ms
+2026-07-16 11:04:01.684 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 503.0512 ms
+2026-07-16 11:04:01.694 +03:00 [INF] HTTP GET /api/v1/notifications responded 200 in 485.9279 ms
+2026-07-16 11:04:01.710 +03:00 [INF] HTTP GET /api/v1/approvals/pending responded 200 in 352.9256 ms
+2026-07-16 11:04:01.777 +03:00 [INF] HTTP GET /api/v1/projects responded 200 in 502.2293 ms
+2026-07-16 11:04:01.815 +03:00 [WRN] The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+2026-07-16 11:04:01.864 +03:00 [INF] HTTP GET /api/mobile/v1/dashboard responded 200 in 1074.1015 ms
+2026-07-16 11:04:02.204 +03:00 [INF] HTTP GET /api/v1/approvals/my-requests responded 200 in 260.9788 ms
+2026-07-16 11:04:02.350 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 53.1147 ms
+2026-07-16 11:04:02.376 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 84.9698 ms
+2026-07-16 11:04:04.144 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 10.0637 ms
+2026-07-16 11:04:04.151 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 18.8588 ms
+2026-07-16 11:04:58.667 +03:00 [INF] HTTP GET /api/v1/rfis responded 200 in 82.4321 ms
+2026-07-16 11:05:54.243 +03:00 [INF] HTTP GET /api/v1/vendor-invoices responded 200 in 128.0732 ms
+2026-07-16 11:06:55.120 +03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-07-16 11:06:55.507 +03:00 [INF] HTTP GET /api/v1/rfqs responded 200 in 520.4295 ms
+2026-07-16 11:08:25.031 +03:00 [INF] HTTP GET /api/v1/purchase-orders responded 200 in 332.8008 ms
+2026-07-16 11:08:55.467 +03:00 [INF] HTTP GET /api/v1/purchase-orders/1 responded 200 in 221.5771 ms
+2026-07-16 11:15:02.793 +03:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 122.8451 ms
+2026-07-16 11:15:02.866 +03:00 [INF] HTTP GET /api/v1/vendor-invoices responded 200 in 41.3576 ms
+2026-07-16 11:15:24.361 +03:00 [INF] HTTP POST /api/v1/vendor-invoices/from-po/1 responded 200 in 486.3666 ms
+2026-07-16 11:15:24.865 +03:00 [INF] HTTP PUT /api/v1/vendor-invoices/4 responded 400 in 443.3738 ms
+2026-07-16 11:18:19.238 +03:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 115.0927 ms
+2026-07-16 11:18:19.315 +03:00 [INF] HTTP GET /api/v1/vendor-invoices responded 200 in 45.3169 ms
+2026-07-16 11:18:19.437 +03:00 [INF] HTTP GET /api/v1/documents responded 200 in 92.9611 ms
+2026-07-16 11:27:34.026 +03:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 127.4305 ms
+2026-07-16 11:27:34.159 +03:00 [INF] HTTP POST /api/v1/vendor-invoices/from-po/1 responded 200 in 87.4301 ms
+2026-07-16 11:27:34.261 +03:00 [INF] HTTP PUT /api/v1/vendor-invoices/5 responded 200 in 74.5956 ms
+2026-07-16 11:27:34.732 +03:00 [INF] HTTP POST /api/v1/vendor-invoices/5/submit responded 200 in 470.0419 ms
+2026-07-16 11:27:34.748 +03:00 [INF] HTTP GET /api/v1/approvals/pending responded 200 in 14.6862 ms
+2026-07-16 11:30:47.265 +03:00 [INF] HTTP GET /api/mobile/v1/version responded 200 in 25.5719 ms
+2026-07-16 11:30:48.311 +03:00 [INF] HTTP POST /api/mobile/v1/auth/refresh responded 401 in 29.3153 ms
+2026-07-16 11:32:08.663 +03:00 [INF] HTTP POST /api/mobile/v1/auth/login responded 200 in 308.0444 ms
+2026-07-16 11:32:09.829 +03:00 [INF] HTTP GET /api/mobile/v1/dashboard responded 200 in 258.9327 ms
+2026-07-16 11:32:09.872 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 12.4514 ms
+2026-07-16 11:32:09.889 +03:00 [INF] HTTP GET /api/mobile/v1/devices responded 200 in 16.8158 ms
+2026-07-16 11:32:09.901 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 33.6398 ms
+2026-07-16 11:32:09.908 +03:00 [INF] HTTP GET /api/v1/notifications responded 200 in 31.9529 ms
+2026-07-16 11:32:09.909 +03:00 [INF] HTTP GET /api/v1/approvals/pending responded 200 in 22.3997 ms
+2026-07-16 11:32:09.929 +03:00 [INF] HTTP GET /api/v1/projects responded 200 in 46.3055 ms
+2026-07-16 11:32:10.450 +03:00 [INF] HTTP GET /api/v1/approvals/my-requests responded 200 in 33.8391 ms
+2026-07-16 11:32:10.676 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 5.0844 ms
+2026-07-16 11:32:10.684 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 12.6803 ms
+2026-07-16 11:32:14.771 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 13.5250 ms
+2026-07-16 11:32:14.777 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 19.7804 ms
+2026-07-16 11:32:45.294 +03:00 [INF] HTTP GET /api/v1/purchase-orders responded 200 in 35.4641 ms
+2026-07-16 11:32:48.151 +03:00 [INF] HTTP GET /api/v1/purchase-orders/1 responded 200 in 25.7516 ms
+2026-07-16 11:33:58.668 +03:00 [INF] HTTP POST /api/v1/vendor-invoices/from-po/1 responded 200 in 175.0879 ms
+2026-07-16 11:33:59.665 +03:00 [INF] HTTP POST /api/v1/documents/upload responded 200 in 582.9497 ms
+2026-07-16 11:33:59.837 +03:00 [INF] HTTP PUT /api/v1/vendor-invoices/6 responded 400 in 132.9252 ms
+2026-07-16 11:34:00.013 +03:00 [INF] HTTP GET /api/v1/purchase-orders/1 responded 200 in 18.4574 ms
+2026-07-16 11:34:37.280 +03:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 103.7916 ms
+2026-07-16 11:34:37.357 +03:00 [INF] HTTP GET /api/v1/vendor-invoices responded 200 in 33.8743 ms
+2026-07-16 11:34:37.402 +03:00 [INF] HTTP GET /api/v1/documents responded 200 in 21.0690 ms
+2026-07-16 11:46:30.732 +03:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 129.5474 ms
+2026-07-16 11:46:30.836 +03:00 [INF] HTTP GET /api/v1/rfqs responded 200 in 63.5009 ms
+2026-07-16 11:46:31.081 +03:00 [INF] HTTP GET /api/v1/rfqs/8/comparison responded 200 in 200.1581 ms
+2026-07-16 11:47:05.217 +03:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 115.4406 ms
+2026-07-16 11:47:05.249 +03:00 [INF] HTTP GET /api/v1/projects/1/cost-codes responded 404 in 10.2937 ms
+2026-07-16 11:47:05.317 +03:00 [INF] HTTP GET /api/v1/cost-codes responded 200 in 29.9595 ms
+2026-07-16 11:48:08.454 +03:00 [INF] HTTP GET /api/mobile/v1/version responded 200 in 4.3021 ms
+2026-07-16 11:48:09.012 +03:00 [INF] HTTP POST /api/mobile/v1/auth/refresh responded 401 in 30.2123 ms
+2026-07-16 11:48:20.432 +03:00 [INF] HTTP POST /api/mobile/v1/auth/login responded 200 in 162.8519 ms
+2026-07-16 11:48:22.275 +03:00 [INF] HTTP GET /api/mobile/v1/dashboard responded 200 in 301.2313 ms
+2026-07-16 11:48:22.346 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 1.6509 ms
+2026-07-16 11:48:22.356 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 9.0931 ms
+2026-07-16 11:48:22.369 +03:00 [INF] HTTP GET /api/mobile/v1/devices responded 200 in 18.6864 ms
+2026-07-16 11:48:22.389 +03:00 [INF] HTTP GET /api/v1/notifications responded 200 in 26.4412 ms
+2026-07-16 11:48:22.408 +03:00 [INF] HTTP GET /api/v1/approvals/pending responded 200 in 26.4900 ms
+2026-07-16 11:48:22.429 +03:00 [INF] HTTP GET /api/v1/projects responded 200 in 60.7854 ms
+2026-07-16 11:48:22.969 +03:00 [INF] HTTP GET /api/v1/approvals/my-requests responded 200 in 18.4126 ms
+2026-07-16 11:48:23.092 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 3.6165 ms
+2026-07-16 11:48:23.097 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 14.4982 ms
+2026-07-16 11:48:44.003 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 6.9700 ms
+2026-07-16 11:48:44.030 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 28.6593 ms
+2026-07-16 11:49:19.243 +03:00 [INF] HTTP GET /api/v1/rfqs responded 200 in 95.4251 ms
+2026-07-16 11:49:22.044 +03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-07-16 11:49:22.126 +03:00 [INF] HTTP GET /api/v1/rfqs/8 responded 200 in 104.7208 ms
+2026-07-16 11:49:22.205 +03:00 [INF] HTTP GET /api/v1/rfqs/8/comparison responded 200 in 53.8206 ms
+2026-07-16 11:49:22.619 +03:00 [INF] HTTP GET /api/v1/rfqs/8/clarifications responded 200 in 62.4292 ms
+2026-07-16 11:49:54.232 +03:00 [INF] HTTP GET /api/v1/cost-codes responded 200 in 49.8441 ms
+2026-07-16 11:51:31.896 +03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-07-16 11:51:31.953 +03:00 [INF] HTTP POST /api/v1/rfqs/8/award/9 responded 200 in 467.9889 ms
+2026-07-16 11:51:32.028 +03:00 [INF] HTTP GET /api/v1/rfqs/8 responded 200 in 2.5834 ms
+2026-07-16 11:51:32.229 +03:00 [INF] HTTP GET /api/v1/rfqs/8/comparison responded 200 in 170.7561 ms
+2026-07-16 12:08:17.498 +03:00 [INF] PDF Arabic font family: Tahoma
+2026-07-16 12:08:18.780 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'ApprovalDecision'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.782 +03:00 [WRN] Entity 'ApprovalRequest' has a global query filter defined and is the required end of a relationship with the entity 'ApprovalStep'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.782 +03:00 [WRN] Entity 'Project' has a global query filter defined and is the required end of a relationship with the entity 'Baseline'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.782 +03:00 [WRN] Entity 'Boq' has a global query filter defined and is the required end of a relationship with the entity 'BoqLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.782 +03:00 [WRN] Entity 'Boq' has a global query filter defined and is the required end of a relationship with the entity 'BoqRevision'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.782 +03:00 [WRN] Entity 'Budget' has a global query filter defined and is the required end of a relationship with the entity 'BudgetLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.782 +03:00 [WRN] Entity 'ChangeOrder' has a global query filter defined and is the required end of a relationship with the entity 'ChangeOrderLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.782 +03:00 [WRN] Entity 'Client' has a global query filter defined and is the required end of a relationship with the entity 'ClientContact'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.782 +03:00 [WRN] Entity 'Contract' has a global query filter defined and is the required end of a relationship with the entity 'ContractMilestone'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'CustodyAssignment' has a global query filter defined and is the required end of a relationship with the entity 'CustodyAssignmentProject'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'CustodyAssignment' has a global query filter defined and is the required end of a relationship with the entity 'CustodyEntry'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'CostCode' has a global query filter defined and is the required end of a relationship with the entity 'CustodyExpenseLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'DailyLog' has a global query filter defined and is the required end of a relationship with the entity 'DailyLogEquipment'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'DailyLog' has a global query filter defined and is the required end of a relationship with the entity 'DailyLogLabour'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'DeviceToken'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'Estimation' has a global query filter defined and is the required end of a relationship with the entity 'EstimationLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'GoodsReceipt' has a global query filter defined and is the required end of a relationship with the entity 'GrnLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'Invoice' has a global query filter defined and is the required end of a relationship with the entity 'InvoiceLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'LoginOtpChallenge'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'MaterialRequest' has a global query filter defined and is the required end of a relationship with the entity 'MaterialRequestLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'MobileDevice'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'Notification'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'NotificationPreference'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'PasswordHistory'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'PasswordResetToken'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'CostCode' has a global query filter defined and is the required end of a relationship with the entity 'PoLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'ProgressUpdate' has a global query filter defined and is the required end of a relationship with the entity 'ProgressLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'Project' has a global query filter defined and is the required end of a relationship with the entity 'ProjectMember'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'Quotation' has a global query filter defined and is the required end of a relationship with the entity 'QuotationLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'Quotation' has a global query filter defined and is the required end of a relationship with the entity 'QuotationRevision'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'RefreshToken'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'Rfq' has a global query filter defined and is the required end of a relationship with the entity 'RfqClarification'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'Rfq' has a global query filter defined and is the required end of a relationship with the entity 'RfqLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'Rfq' has a global query filter defined and is the required end of a relationship with the entity 'RfqRecommendation'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'Rfq' has a global query filter defined and is the required end of a relationship with the entity 'RfqVendor'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'Risk' has a global query filter defined and is the required end of a relationship with the entity 'RiskAction'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.783 +03:00 [WRN] Entity 'Role' has a global query filter defined and is the required end of a relationship with the entity 'RolePermission'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.784 +03:00 [WRN] Entity 'SiteSurvey' has a global query filter defined and is the required end of a relationship with the entity 'SurveyChecklistItem'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.784 +03:00 [WRN] Entity 'SiteSurvey' has a global query filter defined and is the required end of a relationship with the entity 'SurveyMeasurement'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.784 +03:00 [WRN] Entity 'ProjectTask' has a global query filter defined and is the required end of a relationship with the entity 'TaskDependency'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.784 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'TrustedDevice'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.784 +03:00 [WRN] Entity 'Role' has a global query filter defined and is the required end of a relationship with the entity 'UserRole'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.784 +03:00 [WRN] Entity 'Vendor' has a global query filter defined and is the required end of a relationship with the entity 'VendorContact'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.784 +03:00 [WRN] Entity 'CostCode' has a global query filter defined and is the required end of a relationship with the entity 'VendorInvoiceLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:18.784 +03:00 [WRN] Entity 'VendorQuotation' has a global query filter defined and is the required end of a relationship with the entity 'VendorQuotationLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-07-16 12:08:19.793 +03:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-07-16 12:08:19.892 +03:00 [INF] No migrations were applied. The database is already up to date.
+2026-07-16 12:08:20.822 +03:00 [INF] Now listening on: http://localhost:5098
+2026-07-16 12:08:20.823 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-16 12:08:20.823 +03:00 [INF] Hosting environment: Development
+2026-07-16 12:08:20.823 +03:00 [INF] Content root path: D:\New G&R\src\GRC.Web
+2026-07-16 12:08:20.996 +03:00 [INF] HTTP HEAD /index.html responded 200 in 31.9730 ms
+2026-07-16 12:08:21.265 +03:00 [INF] HTTP GET /favicon.ico responded 401 in 8.1612 ms
+2026-07-16 12:08:21.318 +03:00 [INF] HTTP GET /api/v1/auth/microsoft/status responded 200 in 91.6251 ms
+2026-07-16 12:08:21.318 +03:00 [INF] HTTP GET /api/v1/auth/security-config responded 200 in 91.6080 ms
+2026-07-16 12:08:39.012 +03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-07-16 12:08:39.423 +03:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 525.2445 ms
+2026-07-16 12:08:39.510 +03:00 [INF] HTTP GET /api/v1/notifications/preferences responded 200 in 37.8297 ms
+2026-07-16 12:08:50.951 +03:00 [INF] Firebase push: initialized for project gnr-enterprise.
+2026-07-16 12:08:56.623 +03:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 96.3528 ms
+2026-07-16 12:08:56.670 +03:00 [INF] HTTP PUT /api/v1/notifications/preferences responded 204 in 27.6143 ms
+2026-07-16 12:08:56.678 +03:00 [INF] HTTP GET /api/v1/notifications/preferences responded 200 in 2.2858 ms
+2026-07-16 12:13:44.359 +03:00 [INF] HTTP GET /api/mobile/v1/version responded 200 in 99.7724 ms
+2026-07-16 12:13:44.698 +03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-07-16 12:13:44.798 +03:00 [INF] HTTP POST /api/mobile/v1/auth/refresh responded 200 in 262.3983 ms
+2026-07-16 12:13:44.896 +03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-07-16 12:13:45.002 +03:00 [INF] HTTP GET /api/mobile/v1/auth/me responded 200 in 130.4911 ms
+2026-07-16 12:13:46.102 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 70.4833 ms
+2026-07-16 12:13:46.145 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 95.2615 ms
+2026-07-16 12:13:46.154 +03:00 [INF] HTTP GET /api/mobile/v1/devices responded 200 in 80.9438 ms
+2026-07-16 12:13:46.218 +03:00 [INF] HTTP GET /api/v1/notifications responded 200 in 144.8416 ms
+2026-07-16 12:13:46.238 +03:00 [INF] HTTP GET /api/v1/approvals/pending responded 200 in 137.9358 ms
+2026-07-16 12:13:46.322 +03:00 [WRN] The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+2026-07-16 12:13:46.396 +03:00 [INF] HTTP GET /api/v1/projects responded 200 in 320.5119 ms
+2026-07-16 12:13:46.398 +03:00 [INF] HTTP GET /api/mobile/v1/dashboard responded 200 in 651.9512 ms
+2026-07-16 12:13:47.508 +03:00 [INF] HTTP GET /api/v1/approvals/my-requests responded 200 in 122.4413 ms
+2026-07-16 12:13:47.623 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 5.2530 ms
+2026-07-16 12:13:47.626 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 9.7377 ms
+2026-07-16 12:13:48.732 +03:00 [INF] HTTP GET /api/v1/custody-assignments responded 200 in 151.0041 ms
+2026-07-16 12:15:13.063 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 21.0178 ms
+2026-07-16 12:15:13.095 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 40.4858 ms
+2026-07-16 12:15:45.057 +03:00 [INF] HTTP GET /api/v1/notifications/preferences responded 200 in 6.9925 ms
+2026-07-16 12:16:43.475 +03:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 127.9004 ms
+2026-07-16 12:16:43.521 +03:00 [INF] HTTP GET /api/v1/notifications/preferences responded 200 in 3.0941 ms
+2026-07-16 12:17:23.007 +03:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 125.8066 ms
+2026-07-16 12:17:23.034 +03:00 [INF] HTTP GET /api/v1/notifications/preferences responded 200 in 4.2059 ms
+2026-07-16 12:18:56.823 +03:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 105.6677 ms
+2026-07-16 12:18:56.845 +03:00 [INF] HTTP GET /api/v1/notifications/preferences responded 200 in 2.5488 ms
+2026-07-16 12:22:06.107 +03:00 [INF] HTTP PUT /api/v1/notifications/preferences responded 204 in 18.4728 ms
+2026-07-16 12:22:35.983 +03:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 147.1333 ms
+2026-07-16 12:22:36.013 +03:00 [INF] HTTP GET /api/v1/notifications/preferences responded 200 in 2.1299 ms
+2026-07-16 12:40:41.250 +03:00 [INF] HTTP GET /api/mobile/v1/version responded 200 in 123.8100 ms
+2026-07-16 12:40:41.943 +03:00 [INF] HTTP POST /api/mobile/v1/auth/refresh responded 401 in 495.5058 ms
+2026-07-16 12:40:55.896 +03:00 [INF] HTTP POST /api/mobile/v1/auth/login responded 200 in 1685.9997 ms
+2026-07-16 12:40:57.347 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 366.6694 ms
+2026-07-16 12:40:57.387 +03:00 [INF] HTTP GET /api/mobile/v1/dashboard responded 200 in 816.8653 ms
+2026-07-16 12:40:57.395 +03:00 [INF] HTTP GET /api/mobile/v1/devices responded 200 in 411.7119 ms
+2026-07-16 12:40:57.444 +03:00 [INF] HTTP GET /api/v1/notifications responded 200 in 418.9633 ms
+2026-07-16 12:40:57.517 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 532.8015 ms
+2026-07-16 12:40:57.542 +03:00 [INF] HTTP GET /api/v1/approvals/pending responded 200 in 513.3990 ms
+2026-07-16 12:40:57.567 +03:00 [INF] HTTP GET /api/v1/projects responded 200 in 540.5362 ms
+2026-07-16 12:40:57.830 +03:00 [INF] HTTP GET /api/v1/approvals/my-requests responded 200 in 49.2760 ms
+2026-07-16 12:40:57.934 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 10.5292 ms
+2026-07-16 12:40:57.990 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 66.0961 ms
+2026-07-16 12:42:02.800 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 296.6611 ms
+2026-07-16 12:42:03.073 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 568.5342 ms
+2026-07-16 12:43:15.013 +03:00 [INF] HTTP GET /api/v1/expenses responded 200 in 156.1818 ms
+2026-07-16 12:44:18.592 +03:00 [INF] HTTP GET /api/v1/projects responded 200 in 27.8360 ms
+2026-07-16 12:44:19.128 +03:00 [INF] HTTP GET /api/v1/cost-codes responded 200 in 34.4680 ms
+2026-07-16 12:44:19.150 +03:00 [INF] HTTP GET /api/v1/expense-categories responded 200 in 14.6459 ms
+2026-07-16 12:51:45.528 +03:00 [INF] HTTP GET /api/mobile/v1/version responded 200 in 162.0843 ms
+2026-07-16 12:51:46.138 +03:00 [INF] HTTP POST /api/mobile/v1/auth/refresh responded 200 in 151.5908 ms
+2026-07-16 12:51:46.303 +03:00 [INF] HTTP GET /api/mobile/v1/auth/me responded 200 in 48.8180 ms
+2026-07-16 12:51:48.218 +03:00 [INF] HTTP GET /api/mobile/v1/dashboard responded 200 in 200.1990 ms
+2026-07-16 12:51:48.500 +03:00 [INF] HTTP GET /api/v1/approvals/pending responded 200 in 12.0349 ms
+2026-07-16 12:51:48.511 +03:00 [INF] HTTP GET /api/v1/projects responded 200 in 28.1635 ms
+2026-07-16 12:51:49.241 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 1.8342 ms
+2026-07-16 12:51:49.250 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 5.5015 ms
+2026-07-16 12:51:49.260 +03:00 [INF] HTTP GET /api/mobile/v1/devices responded 200 in 8.7395 ms
+2026-07-16 12:51:49.285 +03:00 [INF] HTTP GET /api/v1/notifications responded 200 in 18.6642 ms
+2026-07-16 12:51:49.437 +03:00 [INF] HTTP GET /api/v1/approvals/my-requests responded 200 in 54.0563 ms
+2026-07-16 12:51:49.925 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 17.8798 ms
+2026-07-16 12:51:49.948 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 30.9433 ms
+2026-07-16 12:51:50.049 +03:00 [INF] HTTP GET /api/v1/custody-assignments responded 200 in 145.5153 ms
+2026-07-16 12:54:22.578 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 10.2088 ms
+2026-07-16 12:54:22.630 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 50.3140 ms
+2026-07-16 12:55:30.316 +03:00 [INF] HTTP GET /api/v1/expenses responded 200 in 31.2131 ms
+2026-07-16 12:55:33.372 +03:00 [INF] HTTP GET /api/v1/projects responded 200 in 23.0670 ms
+2026-07-16 12:55:33.472 +03:00 [INF] HTTP GET /api/v1/cost-codes responded 200 in 13.3188 ms
+2026-07-16 12:55:33.497 +03:00 [INF] HTTP GET /api/v1/expense-categories responded 200 in 9.5961 ms
+2026-07-16 13:00:43.453 +03:00 [INF] HTTP GET /api/mobile/v1/version responded 200 in 24.3821 ms
+2026-07-16 13:00:44.122 +03:00 [INF] HTTP POST /api/mobile/v1/auth/refresh responded 200 in 139.6591 ms
+2026-07-16 13:00:44.248 +03:00 [INF] HTTP GET /api/mobile/v1/auth/me responded 200 in 46.6595 ms
+2026-07-16 13:00:45.257 +03:00 [INF] HTTP GET /api/mobile/v1/dashboard responded 200 in 222.3221 ms
+2026-07-16 13:00:45.309 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 17.8810 ms
+2026-07-16 13:00:45.347 +03:00 [INF] HTTP GET /api/v1/approvals/pending responded 200 in 32.3016 ms
+2026-07-16 13:00:45.367 +03:00 [INF] HTTP GET /api/mobile/v1/devices responded 200 in 66.3269 ms
+2026-07-16 13:00:45.380 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 82.8023 ms
+2026-07-16 13:00:45.408 +03:00 [INF] HTTP GET /api/v1/notifications responded 200 in 91.9809 ms
+2026-07-16 13:00:45.417 +03:00 [INF] HTTP GET /api/v1/projects responded 200 in 101.9055 ms
+2026-07-16 13:00:46.145 +03:00 [INF] HTTP GET /api/v1/approvals/my-requests responded 200 in 16.2998 ms
+2026-07-16 13:00:46.224 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 3.5530 ms
+2026-07-16 13:00:46.225 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 1.4224 ms
+2026-07-16 13:00:49.118 +03:00 [INF] HTTP GET /api/v1/custody-assignments responded 200 in 69.9488 ms
+2026-07-16 13:02:23.920 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 9.5868 ms
+2026-07-16 13:02:23.942 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 28.2046 ms
+2026-07-16 13:02:59.029 +03:00 [INF] HTTP GET /api/v1/expenses responded 200 in 37.8688 ms
+2026-07-16 13:03:02.046 +03:00 [INF] HTTP GET /api/v1/projects responded 200 in 26.7649 ms
+2026-07-16 13:03:02.112 +03:00 [INF] HTTP GET /api/v1/cost-codes responded 200 in 9.9590 ms
+2026-07-16 13:03:02.126 +03:00 [INF] HTTP GET /api/v1/expense-categories responded 200 in 3.5440 ms
+2026-07-16 13:07:54.134 +03:00 [INF] HTTP GET /api/v1/cost-codes responded 200 in 51.9295 ms
+2026-07-16 13:09:01.043 +03:00 [INF] HTTP POST /api/v1/expenses responded 200 in 1188.8627 ms
+2026-07-16 13:09:01.833 +03:00 [INF] HTTP POST /api/v1/documents/upload responded 200 in 626.4691 ms
+2026-07-16 13:09:02.100 +03:00 [INF] HTTP GET /api/v1/expenses responded 200 in 47.8124 ms
+2026-07-16 13:10:05.927 +03:00 [INF] HTTP GET /api/v1/projects responded 200 in 43.1641 ms
+2026-07-16 13:10:05.952 +03:00 [INF] HTTP GET /api/v1/cost-codes responded 200 in 68.5547 ms
+2026-07-16 13:10:06.445 +03:00 [INF] HTTP GET /api/v1/expense-categories responded 200 in 6.6728 ms
+2026-07-16 13:10:06.445 +03:00 [INF] HTTP GET /api/v1/cost-codes responded 200 in 12.4564 ms
+2026-07-16 13:11:19.327 +03:00 [INF] HTTP GET /api/v1/expenses responded 200 in 100.1941 ms
+2026-07-16 13:14:38.151 +03:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 133.9671 ms
+2026-07-16 13:14:38.523 +03:00 [INF] HTTP GET /api/v1/clients responded 200 in 288.5191 ms
+2026-07-16 13:14:38.854 +03:00 [INF] HTTP GET /api/v1/clients/4/overview responded 200 in 316.0452 ms
+2026-07-16 13:20:10.751 +03:00 [INF] HTTP GET /api/mobile/v1/version responded 200 in 17.9432 ms
+2026-07-16 13:20:11.339 +03:00 [INF] HTTP POST /api/mobile/v1/auth/refresh responded 200 in 100.0819 ms
+2026-07-16 13:20:11.459 +03:00 [INF] HTTP GET /api/mobile/v1/auth/me responded 200 in 33.0904 ms
+2026-07-16 13:20:12.512 +03:00 [INF] HTTP GET /api/mobile/v1/dashboard responded 200 in 291.4820 ms
+2026-07-16 13:20:12.556 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 81.4837 ms
+2026-07-16 13:20:12.576 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 90.4095 ms
+2026-07-16 13:20:12.610 +03:00 [INF] HTTP GET /api/v1/notifications responded 200 in 110.1090 ms
+2026-07-16 13:20:12.619 +03:00 [INF] HTTP GET /api/mobile/v1/devices responded 200 in 123.6905 ms
+2026-07-16 13:20:12.659 +03:00 [INF] HTTP GET /api/v1/projects responded 200 in 152.8533 ms
+2026-07-16 13:20:12.659 +03:00 [INF] HTTP GET /api/v1/approvals/pending responded 200 in 151.9465 ms
+2026-07-16 13:20:13.025 +03:00 [INF] HTTP GET /api/v1/approvals/my-requests responded 200 in 28.8859 ms
+2026-07-16 13:20:13.120 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 17.4089 ms
+2026-07-16 13:20:13.130 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 9.2481 ms
+2026-07-16 13:20:16.736 +03:00 [INF] HTTP GET /api/v1/custody-assignments responded 200 in 76.9913 ms
+2026-07-16 13:21:12.736 +03:00 [INF] HTTP GET /api/v1/notifications/count responded 200 in 13.7999 ms
+2026-07-16 13:21:12.765 +03:00 [INF] HTTP GET /api/v1/approvals/count responded 200 in 39.5477 ms
+2026-07-16 13:22:28.968 +03:00 [INF] HTTP GET /api/v1/clients responded 200 in 17.1022 ms
+2026-07-16 13:23:41.661 +03:00 [INF] HTTP GET /api/v1/clients/1/overview responded 200 in 185.4840 ms
+2026-07-16 13:23:42.292 +03:00 [INF] HTTP GET /api/v1/clients/1/timeline responded 200 in 286.7425 ms
+2026-07-16 13:27:15.976 +03:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 112.1335 ms
+2026-07-16 13:27:16.064 +03:00 [INF] HTTP GET /api/v1/clients/1/timeline responded 200 in 48.9242 ms
+2026-07-16 13:28:45.447 +03:00 [INF] HTTP POST /api/v1/clients/1/notes responded 200 in 118.2591 ms
+2026-07-16 13:28:45.809 +03:00 [INF] HTTP GET /api/v1/clients/1/overview responded 200 in 55.2641 ms
+2026-07-16 13:28:45.897 +03:00 [INF] HTTP GET /api/v1/clients/1/timeline responded 200 in 61.5359 ms
+2026-07-16 13:28:49.318 +03:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 101.5107 ms
+2026-07-16 13:28:49.341 +03:00 [INF] HTTP GET /api/v1/clients/1/timeline responded 200 in 5.4482 ms
