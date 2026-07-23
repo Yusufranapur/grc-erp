@@ -3,6 +3,11 @@
 > Records every **significant change**. Newest first. Add an entry per change set with: what changed, business-logic impact, database impact.
 > Companion: [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) · [BUSINESS_LOGIC.md](BUSINESS_LOGIC.md) · [DATABASE_RULES.md](DATABASE_RULES.md)
 
+## 2026-07-23 (later)
+
+### SETTINGS NAVIGATOR — pill bar (**DEPLOYED TO PROD 2026-07-23, user-approved; code-only**)
+User disliked the sidebar list → replaced with a sticky top pill navigator (brand-gradient active pill, blur backdrop, scrollspy via IntersectionObserver, RTL-safe flex, horizontal scroll on narrow screens). Verified: click → smooth-scroll + active sync; manual scroll → spy follows both directions. crud.js v124, app.css v33 live on prod (health/public 200). Backups pruned to brandingperf+pillnav pairs.
+
 ## 2026-07-23
 
 ### COMPANY & BRANDING PAGE — 5-6 s open time fixed + UX rework (**DEPLOYED TO PROD 2026-07-23 with user approval — code-only, prod stays at 67 migrations.** Verified: health 200, public 200, crud.js v123 + app.css v32 live, stored logo intact (820,962 chars), anonymous image endpoint → 401. Backup pair `*_20260723_brandingperf`; pruned to brandingperf+startupfix pairs.)
