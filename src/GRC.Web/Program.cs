@@ -216,6 +216,20 @@ using (var scope = app.Services.CreateScope())
     var db = sp.GetRequiredService<AppDbContext>();
     var pw = sp.GetRequiredService<IPasswordService>();
     var cfg = app.Configuration.GetSection("Seed");
+
+    // WAIT FOR SQL BEFORE MIGRATING (2026-07-22 outage): on a server reboot IIS preload starts this app
+    // within seconds, while SQL Express can still be coming up — the migrate below then threw and the
+    // process died, leaving 500.30 until something restarted the pool. Wait up to ~2 minutes for the
+    // database instead. Only if it is STILL unreachable do we let startup fail: the app must not serve
+    // with un-run migrations (health would report "healthy" and the watchdog would stop restarting it).
+    for (var attempt = 1; attempt <= 24; attempt++)
+    {
+        try { if (await db.Database.CanConnectAsync()) break; }
+        catch { /* transient during service start — retry below */ }
+        app.Logger.LogWarning("Startup: waiting for SQL Server (attempt {Attempt}/24)…", attempt);
+        await Task.Delay(TimeSpan.FromSeconds(5));
+    }
+
     await DbSeeder.SeedAsync(db, pw,
         cfg["SuperAdminUserName"] ?? "admin",
         cfg["SuperAdminEmail"] ?? "admin@local",
@@ -329,21 +343,5 @@ app.MapFallback("api/{**rest}", () => Results.Json(new { title = "Not Found", st
 // Everything else (client-side routes) → the SPA shell, which hosts the login screen for anonymous users.
 // Explicitly anonymous so it is exempt from the fail-closed FallbackPolicy above.
 app.MapFallbackToFile("index.html").AllowAnonymous();
-
-// Startup DB connect-gate (2026-07-16 outage: pool recycled while SQL was briefly unreachable →
-// instant startup crash → rapid-fail kept the site stopped). Wait for SQL up to ~60s instead of
-// dying; if still unreachable, START ANYWAY — requests fail cleanly (DbExceptionMiddleware) and
-// the watchdog revives the pool once SQL returns, rather than rapid-fail latching the site off.
-using (var gate = app.Services.CreateScope())
-{
-    var gdb = gate.ServiceProvider.GetRequiredService<GRC.Infrastructure.Persistence.AppDbContext>();
-    for (var attempt = 1; attempt <= 12; attempt++)
-    {
-        try { if (await gdb.Database.CanConnectAsync()) break; }
-        catch { /* transient — retry below */ }
-        app.Logger.LogWarning("Startup: database not reachable yet (attempt {Attempt}/12) — retrying in 5s.", attempt);
-        await Task.Delay(TimeSpan.FromSeconds(5));
-    }
-}
 
 app.Run();

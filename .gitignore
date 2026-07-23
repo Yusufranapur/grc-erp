@@ -15,6 +15,10 @@ deploy/apple-review/
 *.pem
 secrets/
 
+# ── runtime logs (dev run output; regenerated every launch) ──
+src/GRC.Web/logs/
+*.log
+
 # ── local/per-user tooling ──
 .claude/settings.local.json
 .claude/scheduled_tasks.lock
