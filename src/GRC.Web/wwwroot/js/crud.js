@@ -300,6 +300,9 @@
     },
     settings: {
       title: "Company & Branding", endpoint: "/company-profile", perm: "Settings", single: true,
+      // Perf: the stored logos are ~800 KB of base64 EACH — fetching them inline made this page take
+      // seconds to open. ?images=false omits them; previews stream lazily from /image/{kind} (cached).
+      singleQuery: "?images=false",
       // Grouped into section cards for a clean settings UX (renderSingle renders these when present).
       sections: [
         { title: "Company profile", icon: "fa-building", desc: "Legal identity, currency and tax defaults that flow into every document.",
@@ -326,10 +329,10 @@
         { key: "phone", label: "Phone", type: "text", help: "Branding — flows into every generated document." },
         { key: "email", label: "Email", type: "text" }, { key: "website", label: "Website", type: "text" },
         { key: "brandColor", label: "Brand colour", type: "color", help: "Headers, table headings and accents in all PDFs." },
-        { key: "logo", label: "Company logo", type: "image", help: "Shown in every document header (PNG/JPG, ~1.5 MB max)." },
-        { key: "stampImage", label: "Company stamp", type: "image" },
-        { key: "signatureImage", label: "Authorized signature", type: "image" },
-        { key: "backgroundLogo", label: "Background logo", type: "image", help: "Optional — shown behind every document (replaces the old status watermark). Leave empty for a clean page. A transparent-PNG logo works best." },
+        { key: "logo", label: "Company logo", type: "image", lazyKind: "logo", existsKey: "hasLogo", help: "Shown in every document header (PNG/JPG, ~1.5 MB max)." },
+        { key: "stampImage", label: "Company stamp", type: "image", lazyKind: "stamp", existsKey: "hasStamp" },
+        { key: "signatureImage", label: "Authorized signature", type: "image", lazyKind: "signature", existsKey: "hasSignature" },
+        { key: "backgroundLogo", label: "Background logo", type: "image", lazyKind: "background", existsKey: "hasBackgroundLogo", help: "Optional — shown behind every document (replaces the old status watermark). Leave empty for a clean page. A transparent-PNG logo works best." },
         { key: "backgroundLogoOpacity", label: "Background logo visibility", type: "range", default: 50, min: 0, max: 100, help: "Drag to set how visible the background logo is (0% = hidden, 100% = solid)." },
         { key: "smtpEnabled", label: "Enable outbound email (SMTP)", type: "checkbox", default: false, help: "Email — used for approval-escalation alerts. Stays OFF until you fill in the server below and tick this box. Save, then use “Send test email” to verify." },
         { key: "smtpHost", label: "SMTP server / host", type: "text", help: "e.g. smtp.office365.com, smtp.gmail.com" },
@@ -1642,13 +1645,28 @@
         <input id="${id}" type="range" class="form-range" min="${f.min != null ? f.min : 0}" max="${f.max != null ? f.max : 100}" value="${rv}" style="max-width:300px;" oninput="this.parentNode.querySelector('[data-rangeval]').textContent=this.value+'%'">
         <span class="badge bg-primary" data-rangeval style="min-width:48px;">${rv}%</span></div>`;
     } else if (f.type === "image") {
-      input = `<div data-imgfield>
-        <img data-imgprev src="${value || ""}" style="max-height:64px;max-width:220px;border:1px solid #e3e6f0;border-radius:6px;padding:4px;background:#fff;margin-bottom:6px;${value ? "" : "display:none;"}">
-        <input type="hidden" id="${id}" value="${value != null ? escapeAttr(value) : ""}">
-        <div class="d-flex" style="gap:8px;">
-          <input type="file" accept="image/*" class="form-control form-control-sm" data-imginput style="max-width:280px;">
-          <button type="button" class="btn btn-sm btn-outline-danger" data-imgclear style="${value ? "" : "display:none;"}">Remove</button>
-        </div></div>`;
+      if (f.lazyKind) {
+        // Lazy image (settings/branding): the stored base64 (~800 KB per logo) never enters the DOM.
+        // `value` is a BOOLEAN (exists?). Preview streams from the cached /image/{kind} endpoint after
+        // render. Save semantics: keep-flag set = field untouched → OMITTED from the payload (server
+        // keeps the stored image); new file = data URI; Remove = "" (server clears).
+        const exists = !!value;
+        input = `<div data-imgfield data-lazykind="${f.lazyKind}">
+          <img data-imgprev alt="" style="max-height:64px;max-width:220px;border:1px solid #e3e6f0;border-radius:6px;padding:4px;background:#fff;margin-bottom:6px;display:none;">
+          <input type="hidden" id="${id}" value="" ${exists ? 'data-keep="1"' : ""}>
+          <div class="d-flex" style="gap:8px;">
+            <input type="file" accept="image/*" class="form-control form-control-sm" data-imginput style="max-width:280px;">
+            <button type="button" class="btn btn-sm btn-outline-danger" data-imgclear style="${exists ? "" : "display:none;"}">Remove</button>
+          </div></div>`;
+      } else {
+        input = `<div data-imgfield>
+          <img data-imgprev src="${value || ""}" style="max-height:64px;max-width:220px;border:1px solid #e3e6f0;border-radius:6px;padding:4px;background:#fff;margin-bottom:6px;${value ? "" : "display:none;"}">
+          <input type="hidden" id="${id}" value="${value != null ? escapeAttr(value) : ""}">
+          <div class="d-flex" style="gap:8px;">
+            <input type="file" accept="image/*" class="form-control form-control-sm" data-imginput style="max-width:280px;">
+            <button type="button" class="btn btn-sm btn-outline-danger" data-imgclear style="${value ? "" : "display:none;"}">Remove</button>
+          </div></div>`;
+      }
     } else if (f.type === "datalist") {
       // free text OR pick from a master list (e.g. Delivery Terms / Delivery Period)
       const listId = "dl_" + f.key;
@@ -1676,6 +1694,10 @@
       else if (f.type === "number" || f.type === "range") out[f.key] = elm.value === "" ? 0 : Number(elm.value);
       else if (f.type === "select") out[f.key] = elm.value === "" ? null : (isNaN(elm.value) ? elm.value : Number(elm.value));
       else if (f.type === "date") out[f.key] = elm.value || null;
+      else if (f.type === "image" && f.lazyKind) {
+        // untouched lazy image (keep-flag intact, no new value) → omit: server keeps the stored one
+        if (!(elm.dataset.keep === "1" && elm.value === "")) out[f.key] = elm.value;
+      }
       else { out[f.key] = elm.value; if (f.type === "password" && elm.value === "") delete out[f.key]; }
     }
     return out;
@@ -1693,10 +1715,20 @@
         const f = file.files && file.files[0]; if (!f) return;
         if (f.size > 1500000) { toast("Image too large — keep it under ~1.5 MB.", true); file.value = ""; return; }
         const r = new FileReader();
-        r.onload = () => { hidden.value = r.result; prev.src = r.result; prev.style.display = "block"; clr.style.display = ""; };
+        r.onload = () => { hidden.value = r.result; delete hidden.dataset.keep; prev.src = r.result; prev.style.display = "block"; clr.style.display = ""; };
         r.readAsDataURL(f);
       });
-      clr.addEventListener("click", () => { hidden.value = ""; prev.src = ""; prev.style.display = "none"; clr.style.display = "none"; file.value = ""; });
+      clr.addEventListener("click", () => { hidden.value = ""; delete hidden.dataset.keep; prev.src = ""; prev.style.display = "none"; clr.style.display = "none"; file.value = ""; });
+      // Lazy preview: stream the stored image from the cacheable endpoint (ETag → 304 after first
+      // load) instead of inlining ~800 KB of base64 into the page JSON + DOM.
+      const kind = wrap.dataset.lazykind;
+      if (kind && hidden.dataset.keep === "1") {
+        fetch(`/api/v1/company-profile/image/${kind}`, {
+          headers: { Authorization: "Bearer " + (localStorage.getItem("grc.token") || "") },
+        }).then((r) => (r.ok ? r.blob() : null)).then((b) => {
+          if (b && document.contains(prev)) { prev.src = URL.createObjectURL(b); prev.style.display = "block"; }
+        }).catch(() => {});
+      }
     });
   }
 
@@ -1883,46 +1915,81 @@
 
   // ── Single-record form (Settings) ──
   async function renderSingle(cfg, container, ctx) {
+    // Perceived speed: paint a skeleton IMMEDIATELY, then fetch. The settings page used to render
+    // nothing until a multi-MB JSON arrived — it now opens instantly and fills in.
+    container.innerHTML = head(cfg) + `<div class="grc-set-wrap">${'<div class="card grc-set-card"><div class="card-body"><div class="grc-skel" style="width:35%"></div><div class="grc-skel"></div><div class="grc-skel" style="width:80%"></div></div></div>'.repeat(3)}</div>`;
     let item = {};
-    try { item = await ctx.api(cfg.endpoint); } catch (e) { toast(e.message, true); }
+    try { item = await ctx.api(cfg.endpoint + (cfg.singleQuery || "")); } catch (e) { toast(e.message, true); }
     const canEdit = can(ctx, cfg.perm + ".Edit");
     const actions = (cfg.singleActions || []).filter((a) => !a.perm || can(ctx, a.perm));
     const actionsHtml = actions.map((a, i) => `<button data-single-action="${i}" class="btn btn-outline-primary">${a.icon ? `<i class="fa ${a.icon} me-1"></i>` : ""}${escapeHtml(ctx, a.label)}</button>`).join("");
+    // lazy image fields carry an "exists?" boolean instead of the base64 value
+    const valOf = (f) => f.existsKey ? !!item[f.existsKey] : (item[f.key] != null ? item[f.key] : f.default);
 
     let bodyHtml;
     if (cfg.sections && cfg.sections.length) {
-      // Clean, grouped settings layout: one card per section, responsive two-column field grid.
+      // Grouped settings layout: sticky section navigator + one card per section + sticky save bar.
       const byKey = {}; cfg.fields.forEach((f) => (byKey[f.key] = f));
       const fullWidth = new Set(["textarea", "image", "range", "multiselect", "lines"]);
-      const cardFor = (s) => {
+      const cardFor = (s, ix) => {
         const cells = (s.keys || []).map((k) => {
           const f = byKey[k]; if (!f) return "";
           const span = fullWidth.has(f.type) ? 12 : 6;
-          return `<div class="col-md-${span}">${fieldHtml(ctx, f, item[f.key] != null ? item[f.key] : f.default)}</div>`;
+          return `<div class="col-md-${span}">${fieldHtml(ctx, f, valOf(f))}</div>`;
         }).join("");
-        return `<div class="card grc-set-card"><div class="card-body">
+        return `<div class="card grc-set-card" id="setsec-${ix}"><div class="card-body">
           <div class="grc-set-head"><span class="grc-set-ico"><i class="fa ${s.icon || "fa-gear"}"></i></span>
             <div><h4 class="mb-0">${escapeHtml(ctx, s.title)}</h4>${s.desc ? `<p class="text-muted mb-0 grc-fs13">${escapeHtml(ctx, s.desc)}</p>` : ""}</div></div>
           <div class="row gx-3 gy-1">${cells}</div></div></div>`;
       };
-      bodyHtml = `<div id="single-body" class="grc-set-wrap">${cfg.sections.map(cardFor).join("")}
-        <div id="single-err" class="text-danger mb-2" style="display:none"></div></div>
-        <div class="grc-set-actions">
-          ${canEdit ? '<button id="single-save" class="btn btn-primary"><i class="fa fa-save me-1"></i>Save changes</button>' : '<span class="text-muted">You have read-only access.</span>'}
-          ${actionsHtml}</div>`;
+      const navHtml = cfg.sections.map((s, ix) =>
+        `<a href="javascript:void(0)" data-setnav="${ix}" class="list-group-item list-group-item-action py-2"><i class="fa ${s.icon || "fa-gear"} me-2 text-muted"></i>${escapeHtml(ctx, s.title)}</a>`).join("");
+      bodyHtml = `<div class="row">
+        <div class="col-lg-3 d-none d-lg-block">
+          <div class="card" style="position:sticky;top:90px;"><div class="list-group list-group-flush">${navHtml}</div></div>
+        </div>
+        <div class="col-lg-9">
+          <div id="single-body" class="grc-set-wrap">${cfg.sections.map(cardFor).join("")}
+          <div id="single-err" class="text-danger mb-2" style="display:none"></div></div>
+          <div class="grc-set-actions" style="position:sticky;bottom:0;background:var(--card,#fff);padding:12px;border-top:1px solid #e3e6f0;z-index:5;border-radius:0 0 8px 8px;box-shadow:0 -4px 12px rgba(0,0,0,.04);">
+            ${canEdit ? '<button id="single-save" class="btn btn-primary"><i class="fa fa-save me-1"></i>Save changes</button>' : '<span class="text-muted">You have read-only access.</span>'}
+            ${actionsHtml}
+            <span id="single-dirty" class="badge badge-warning light ms-2" style="display:none">Unsaved changes</span>
+          </div>
+        </div></div>`;
     } else {
-      const body = cfg.fields.map((f) => fieldHtml(ctx, f, item[f.key] != null ? item[f.key] : f.default)).join("");
+      const body = cfg.fields.map((f) => fieldHtml(ctx, f, valOf(f))).join("");
       bodyHtml = `<div class="card"><div class="card-body" id="single-body" style="max-width:640px;">
         ${body}<div id="single-err" class="text-danger mb-2" style="display:none"></div>
         ${canEdit ? '<button id="single-save" class="btn btn-primary">Save changes</button>' : '<p class="text-muted">You have read-only access.</p>'}${actionsHtml ? " " + actionsHtml : ""}</div></div>`;
     }
     container.innerHTML = head(cfg) + bodyHtml;
     wireImageFields(container.querySelector("#single-body"));
+
+    // section navigator: smooth-scroll + active highlight
+    container.querySelectorAll("[data-setnav]").forEach((a) => a.onclick = () => {
+      const target = container.querySelector("#setsec-" + a.dataset.setnav);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      container.querySelectorAll("[data-setnav]").forEach((x) => x.classList.toggle("active", x === a));
+    });
+    // dirty tracking: any edit lights the badge; save clears it
+    const dirty = container.querySelector("#single-dirty");
+    const markDirty = () => { if (dirty) dirty.style.display = ""; };
+    const bodyEl = container.querySelector("#single-body");
+    if (bodyEl && dirty) { bodyEl.addEventListener("input", markDirty); bodyEl.addEventListener("change", markDirty); }
+
     const saveBtn = container.querySelector("#single-save");
     if (saveBtn) saveBtn.onclick = async () => {
       const payload = collect(cfg.fields, container.querySelector("#single-body"));
-      try { await ctx.api(cfg.endpoint, { method: "PUT", body: payload }); toast("Saved."); }
+      saveBtn.disabled = true;
+      try {
+        await ctx.api(cfg.endpoint, { method: "PUT", body: payload });
+        toast("Saved.");
+        if (dirty) dirty.style.display = "none";
+        const err = container.querySelector("#single-err"); err.textContent = ""; err.style.display = "none";
+      }
       catch (e) { const err = container.querySelector("#single-err"); err.textContent = e.message; err.style.display = "block"; }
+      saveBtn.disabled = false;
     };
     actions.forEach((a, i) => {
       const btn = container.querySelector(`[data-single-action="${i}"]`);

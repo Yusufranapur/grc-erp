@@ -3,6 +3,15 @@
 > Records every **significant change**. Newest first. Add an entry per change set with: what changed, business-logic impact, database impact.
 > Companion: [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) · [BUSINESS_LOGIC.md](BUSINESS_LOGIC.md) · [DATABASE_RULES.md](DATABASE_RULES.md)
 
+## 2026-07-23
+
+### COMPANY & BRANDING PAGE — 5-6 s open time fixed + UX rework (DEV — awaiting prod deploy approval; code-only)
+**Root cause of the slowness:** the stored logo + background logo are ~800 KB of base64 EACH; `GET /company-profile` shipped ~1.6 MB of JSON on every open, `fieldHtml` then embedded both into HTML *attributes* (~3.3 MB of markup to parse), and every Save re-uploaded it all — worse, the PUT treated a missing image as "delete", so clients HAD to round-trip it.
+- **Server:** `GET /company-profile?images=false` omits the blobs (new additive `HasLogo/HasStamp/HasSignature/HasBackgroundLogo` booleans); new `GET /company-profile/image/{logo|stamp|signature|background}` streams the real binary with **ETag + Cache-Control (verified 304)**; **PUT image semantics changed: ABSENT = keep stored, "" = clear, data-URI = replace** (backward-compatible; also protects against a lean client wiping branding); PUT response omits images too.
+- **SPA (crud.js v123, app.css v32):** lazy image fields (base64 never enters the DOM; previews stream from the cached endpoint; untouched fields are OMITTED from the save payload); settings page gains an instant **loading skeleton**, a **sticky section navigator** (8 jump links), a **sticky save bar** with an **"Unsaved changes" badge** (clears on save), and a disabled-while-saving Save. systemconfig.js v2 uses `?images=false` and stops sending image fields.
+- **Measured (dev, prod images copied into dev to reproduce):** profile JSON **1,605 KB → 1.2 KB**; first image load 602 KB (binary, not base64), **second page open: images 2 ms / 0 KB from browser cache**. Critical correctness verified: edit → Save → **both stored images intact in the DB** (keep semantics), dirty badge cleared, save payload ~1 KB.
+- Dev profile now carries the real logos (copied from prod) so future dev testing reproduces payload behavior; test phone edit reverted; `claudetest` re-disabled.
+
 ## 2026-07-22 (later 3)
 
 ### 🚨 PROD 500.30 AFTER REBOOT — startup DB race fixed (**DEPLOYED TO PROD same day, user-approved; code-only, prod stays at 67 migrations**)

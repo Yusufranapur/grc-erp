@@ -123,6 +123,9 @@ public class CompanyProfileController : ControllerBase
         && u.Scheme == Uri.UriSchemeHttps
         && AllowedGatewayHosts.Contains(u.Host, StringComparer.OrdinalIgnoreCase);
 
+    // HasLogo/HasStamp/HasSignature/HasBackgroundLogo (appended, defaulted) let clients skip the
+    // base64 payload entirely (GET ?images=false): the stored logos are ~800 KB each, and shipping
+    // them inline made the settings page take seconds to open over the tunnel.
     public record ProfileDto(long Id, string Name, string? Address, string? TaxNumber, string Currency, decimal DefaultVatPct, decimal DefaultRetentionPct, string? Logo,
         string? Phone, string? Email, string? Website, string? BrandColor, string? StampImage, string? SignatureImage, string? BackgroundLogo, int? BackgroundLogoOpacity,
         // Email / SMTP — the stored password is NEVER returned; SmtpHasPassword tells the UI whether one is set.
@@ -139,7 +142,8 @@ public class CompanyProfileController : ControllerBase
         bool PushEnabled, bool PushConfigured,
         // Online payments (UPayments) — the API token is NEVER returned; UpayHasToken tells the UI whether one is set.
         bool UpayEnabled = false, string? UpayBaseUrl = null, bool UpayHasToken = false,
-        bool UpayMultivendor = false, string? UpaySubMerchantIban = null, decimal UpayCommissionFixed = 0);
+        bool UpayMultivendor = false, string? UpaySubMerchantIban = null, decimal UpayCommissionFixed = 0,
+        bool HasLogo = false, bool HasStamp = false, bool HasSignature = false, bool HasBackgroundLogo = false);
     public record ProfileInput(string Name, string? Address, string? TaxNumber, string Currency, decimal DefaultVatPct, decimal DefaultRetentionPct, string? Logo,
         string? Phone, string? Email, string? Website, string? BrandColor, string? StampImage, string? SignatureImage, string? BackgroundLogo, int? BackgroundLogoOpacity,
         bool SmtpEnabled, string? SmtpHost, int SmtpPort, bool SmtpUseSsl, string? SmtpUsername, string? SmtpPassword, string? SmtpFromEmail, string? SmtpFromName,
@@ -151,8 +155,8 @@ public class CompanyProfileController : ControllerBase
         bool UpayMultivendor = false, string? UpaySubMerchantIban = null, decimal UpayCommissionFixed = 0);
     public record TestEmailInput(string? ToEmail);
 
-    private static ProfileDto ToDto(CompanyProfile p, bool pushConfigured = false) => new(p.Id, p.Name, p.Address, p.TaxNumber, p.Currency, p.DefaultVatPct, p.DefaultRetentionPct, p.Logo,
-        p.Phone, p.Email, p.Website, p.BrandColor, p.StampImage, p.SignatureImage, p.BackgroundLogo, p.BackgroundLogoOpacity ?? 50,
+    private static ProfileDto ToDto(CompanyProfile p, bool pushConfigured = false, bool withImages = true) => new(p.Id, p.Name, p.Address, p.TaxNumber, p.Currency, p.DefaultVatPct, p.DefaultRetentionPct, withImages ? p.Logo : null,
+        p.Phone, p.Email, p.Website, p.BrandColor, withImages ? p.StampImage : null, withImages ? p.SignatureImage : null, withImages ? p.BackgroundLogo : null, p.BackgroundLogoOpacity ?? 50,
         p.SmtpEnabled, p.SmtpHost, p.SmtpPort, p.SmtpUseSsl, p.SmtpUsername, p.SmtpFromEmail, p.SmtpFromName, !string.IsNullOrEmpty(p.SmtpPassword),
         p.MicrosoftAuthEnabled, p.MicrosoftTenantId, p.MicrosoftClientId, !string.IsNullOrEmpty(p.MicrosoftClientSecret),
         p.TurnstileEnabled, p.TurnstileSiteKey, p.CaptchaFailThreshold, !string.IsNullOrEmpty(p.TurnstileSecretKey),
@@ -162,10 +166,14 @@ public class CompanyProfileController : ControllerBase
         p.BudgetWarnThresholdPct is > 0 and <= 100 ? p.BudgetWarnThresholdPct : 80,
         p.PushEnabled, pushConfigured,
         p.UpayEnabled, p.UpayBaseUrl, !string.IsNullOrEmpty(p.UpayApiToken),
-        p.UpayMultivendor, p.UpaySubMerchantIban, p.UpayCommissionFixed);
+        p.UpayMultivendor, p.UpaySubMerchantIban, p.UpayCommissionFixed,
+        !string.IsNullOrEmpty(p.Logo), !string.IsNullOrEmpty(p.StampImage),
+        !string.IsNullOrEmpty(p.SignatureImage), !string.IsNullOrEmpty(p.BackgroundLogo));
 
+    /// <summary>`?images=false` omits the base64 logo/stamp/signature/background blobs (the Has* booleans
+    /// still say which exist) — previews load separately from the cacheable /image/{kind} endpoint.</summary>
     [HttpGet, HasPermission("Settings.Read")]
-    public async Task<IActionResult> Get(CancellationToken ct)
+    public async Task<IActionResult> Get(CancellationToken ct, [FromQuery] bool images = true)
     {
         var p = await _db.Set<CompanyProfile>().AsNoTracking().OrderBy(x => x.Id).FirstOrDefaultAsync(ct);
         if (p is null) return Ok(new ProfileDto(0, "G&R Construction", null, null, "KD", 0, 0, null, null, null, null, null, null, null, null, 50,
@@ -174,7 +182,37 @@ public class CompanyProfileController : ControllerBase
             false, null, 0, false,
             false, 6, 10, 5, 3, 7,
             CostControlMode.Block, 80, false, PushConfigured()));
-        return Ok(ToDto(p, PushConfigured()));
+        return Ok(ToDto(p, PushConfigured(), images));
+    }
+
+    /// <summary>One branding image as real binary with ETag/304 caching, so the browser downloads each
+    /// logo once instead of re-receiving ~800 KB of base64 inside every settings-page JSON.</summary>
+    [HttpGet("image/{kind}"), HasPermission("Settings.Read")]
+    public async Task<IActionResult> Image(string kind, CancellationToken ct)
+    {
+        var p = await _db.Set<CompanyProfile>().AsNoTracking().OrderBy(x => x.Id).FirstOrDefaultAsync(ct);
+        var stored = kind?.ToLowerInvariant() switch
+        {
+            "logo" => p?.Logo,
+            "stamp" => p?.StampImage,
+            "signature" => p?.SignatureImage,
+            "background" => p?.BackgroundLogo,
+            _ => null,
+        };
+        if (string.IsNullOrEmpty(stored)) return NotFound();
+        // stored form is a data URI: data:image/png;base64,....
+        var comma = stored.IndexOf(',');
+        var header = comma > 0 ? stored[..comma] : "";
+        var mime = header.StartsWith("data:") ? header[5..].Split(';')[0] : "image/png";
+        byte[] bytes;
+        try { bytes = Convert.FromBase64String(comma > 0 ? stored[(comma + 1)..] : stored); }
+        catch { return NotFound(); }
+        var etag = $"\"{Convert.ToHexString(System.Security.Cryptography.MD5.HashData(bytes))[..16]}\"";
+        if (Request.Headers.IfNoneMatch.ToString().Contains(etag))
+            return StatusCode(StatusCodes.Status304NotModified);
+        Response.Headers.ETag = etag;
+        Response.Headers.CacheControl = "private, max-age=86400";
+        return File(bytes, string.IsNullOrWhiteSpace(mime) ? "image/png" : mime);
     }
 
     [HttpPut, HasPermission("Settings.Edit")]
@@ -185,10 +223,18 @@ public class CompanyProfileController : ControllerBase
         p.Name = input.Name?.Trim() ?? p.Name;
         p.Address = input.Address; p.TaxNumber = input.TaxNumber;
         p.Currency = string.IsNullOrWhiteSpace(input.Currency) ? p.Currency : input.Currency.Trim();
-        p.DefaultVatPct = input.DefaultVatPct; p.DefaultRetentionPct = input.DefaultRetentionPct; p.Logo = input.Logo;
+        p.DefaultVatPct = input.DefaultVatPct; p.DefaultRetentionPct = input.DefaultRetentionPct;
         p.Phone = input.Phone; p.Email = input.Email; p.Website = input.Website;
-        p.BrandColor = input.BrandColor; p.StampImage = input.StampImage; p.SignatureImage = input.SignatureImage;
-        p.BackgroundLogo = input.BackgroundLogo; p.BackgroundLogoOpacity = input.BackgroundLogoOpacity;
+        p.BrandColor = input.BrandColor; p.BackgroundLogoOpacity = input.BackgroundLogoOpacity;
+        // Images: ABSENT (null) = keep the stored one, "" = clear it, a data URI = replace. This is what
+        // lets clients save the settings form without re-uploading ~800 KB per logo on every save (and
+        // protects against a client that fetched ?images=false accidentally wiping the branding).
+        static string? Img(string? incoming, string? current) =>
+            incoming is null ? current : (incoming.Length == 0 ? null : incoming);
+        p.Logo = Img(input.Logo, p.Logo);
+        p.StampImage = Img(input.StampImage, p.StampImage);
+        p.SignatureImage = Img(input.SignatureImage, p.SignatureImage);
+        p.BackgroundLogo = Img(input.BackgroundLogo, p.BackgroundLogo);
         // SMTP — only overwrite the password when a fresh non-empty value is supplied (mirrors the user-password pattern).
         p.SmtpEnabled = input.SmtpEnabled;
         p.SmtpHost = input.SmtpHost?.Trim();
@@ -247,7 +293,8 @@ public class CompanyProfileController : ControllerBase
         p.UpaySubMerchantIban = input.UpaySubMerchantIban?.Trim();
         p.UpayCommissionFixed = Math.Max(0, input.UpayCommissionFixed);
         await _db.SaveChangesAsync(ct);
-        return Ok(ToDto(p, PushConfigured()));
+        // images omitted from the response (Has* flags still present) — no client needs ~1.6 MB back after a save
+        return Ok(ToDto(p, PushConfigured(), withImages: false));
     }
 
     /// <summary>Send a one-off test email so the admin can confirm SMTP settings before relying on them.

@@ -23,7 +23,8 @@
     container.innerHTML = `<div class="text-center py-5 text-muted">Loading…</div>`;
     let profile, overview;
     try {
-      [profile, overview] = await Promise.all([ctx.api("/company-profile"), ctx.api("/system-config/overview")]);
+      // ?images=false: skip the ~1.6 MB of base64 logos — this screen never edits images.
+      [profile, overview] = await Promise.all([ctx.api("/company-profile?images=false"), ctx.api("/system-config/overview")]);
     } catch (e) { container.innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`; return true; }
     // same permission semantics as crud.js's local can(): super admin or exact code or module FullControl
     const can = (code) => !ctx.user || ctx.user.isSuperAdmin ||
@@ -110,9 +111,9 @@
     async function saveProfile(patch) {
       const base = {
         name: profile.name, address: profile.address, taxNumber: profile.taxNumber, currency: profile.currency,
-        defaultVatPct: profile.defaultVatPct, defaultRetentionPct: profile.defaultRetentionPct, logo: profile.logo,
+        defaultVatPct: profile.defaultVatPct, defaultRetentionPct: profile.defaultRetentionPct,
         phone: profile.phone, email: profile.email, website: profile.website, brandColor: profile.brandColor,
-        stampImage: profile.stampImage, signatureImage: profile.signatureImage, backgroundLogo: profile.backgroundLogo,
+        // images deliberately ABSENT: the PUT treats a missing image field as "keep the stored one"
         backgroundLogoOpacity: profile.backgroundLogoOpacity,
         smtpEnabled: profile.smtpEnabled, smtpHost: profile.smtpHost, smtpPort: profile.smtpPort, smtpUseSsl: profile.smtpUseSsl,
         smtpUsername: profile.smtpUsername, smtpFromEmail: profile.smtpFromEmail, smtpFromName: profile.smtpFromName,
