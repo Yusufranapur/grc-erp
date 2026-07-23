@@ -290,3 +290,19 @@ html[dir="rtl"] .grc-set-ico { box-shadow: 0 4px 10px rgba(46, 123, 246, .28); }
   background: linear-gradient(90deg, #eef1f6 25%, #f7f9fc 50%, #eef1f6 75%);
   background-size: 200% 100%; animation: grcSkel 1.1s ease-in-out infinite; }
 @keyframes grcSkel { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* ── settings pill navigator (sticky, scrollspy-driven) ── */
+.grc-setnav { position: sticky; top: 78px; z-index: 6; display: flex; gap: 8px; overflow-x: auto;
+  padding: 10px 12px; margin-bottom: 18px; background: rgba(255,255,255,.92); backdrop-filter: blur(6px);
+  border: 1px solid #e8ecf3; border-radius: 14px; box-shadow: 0 4px 16px rgba(10,37,64,.06);
+  scrollbar-width: none; }
+.grc-setnav::-webkit-scrollbar { display: none; }
+.grc-setnav-pill { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; white-space: nowrap;
+  color: #45516b; background: #f4f6fa; border: 1px solid transparent; text-decoration: none;
+  transition: background .15s ease, color .15s ease, box-shadow .15s ease; }
+.grc-setnav-pill i { font-size: 12px; opacity: .75; }
+.grc-setnav-pill:hover { background: #e9eefb; color: #2E7BF6; }
+.grc-setnav-pill.active { color: #fff; background: linear-gradient(135deg, #2E7BF6 0%, #0A2540 100%);
+  box-shadow: 0 4px 10px rgba(46,123,246,.32); }
+.grc-setnav-pill.active i { opacity: 1; }

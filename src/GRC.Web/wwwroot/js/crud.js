@@ -1942,21 +1942,17 @@
             <div><h4 class="mb-0">${escapeHtml(ctx, s.title)}</h4>${s.desc ? `<p class="text-muted mb-0 grc-fs13">${escapeHtml(ctx, s.desc)}</p>` : ""}</div></div>
           <div class="row gx-3 gy-1">${cells}</div></div></div>`;
       };
-      const navHtml = cfg.sections.map((s, ix) =>
-        `<a href="javascript:void(0)" data-setnav="${ix}" class="list-group-item list-group-item-action py-2"><i class="fa ${s.icon || "fa-gear"} me-2 text-muted"></i>${escapeHtml(ctx, s.title)}</a>`).join("");
-      bodyHtml = `<div class="row">
-        <div class="col-lg-3 d-none d-lg-block">
-          <div class="card" style="position:sticky;top:90px;"><div class="list-group list-group-flush">${navHtml}</div></div>
-        </div>
-        <div class="col-lg-9">
-          <div id="single-body" class="grc-set-wrap">${cfg.sections.map(cardFor).join("")}
-          <div id="single-err" class="text-danger mb-2" style="display:none"></div></div>
-          <div class="grc-set-actions" style="position:sticky;bottom:0;background:var(--card,#fff);padding:12px;border-top:1px solid #e3e6f0;z-index:5;border-radius:0 0 8px 8px;box-shadow:0 -4px 12px rgba(0,0,0,.04);">
-            ${canEdit ? '<button id="single-save" class="btn btn-primary"><i class="fa fa-save me-1"></i>Save changes</button>' : '<span class="text-muted">You have read-only access.</span>'}
-            ${actionsHtml}
-            <span id="single-dirty" class="badge badge-warning light ms-2" style="display:none">Unsaved changes</span>
-          </div>
-        </div></div>`;
+      // Sticky pill navigator across the top (scrollspy keeps the active pill in sync while scrolling).
+      const navHtml = `<div class="grc-setnav" id="setnav">${cfg.sections.map((s, ix) =>
+        `<a href="javascript:void(0)" data-setnav="${ix}" class="grc-setnav-pill${ix === 0 ? " active" : ""}"><i class="fa ${s.icon || "fa-gear"}"></i><span>${escapeHtml(ctx, s.title)}</span></a>`).join("")}</div>`;
+      bodyHtml = `${navHtml}
+        <div id="single-body" class="grc-set-wrap">${cfg.sections.map(cardFor).join("")}
+        <div id="single-err" class="text-danger mb-2" style="display:none"></div></div>
+        <div class="grc-set-actions" style="position:sticky;bottom:0;background:var(--card,#fff);padding:12px;border-top:1px solid #e3e6f0;z-index:5;border-radius:0 0 8px 8px;box-shadow:0 -4px 12px rgba(0,0,0,.04);">
+          ${canEdit ? '<button id="single-save" class="btn btn-primary"><i class="fa fa-save me-1"></i>Save changes</button>' : '<span class="text-muted">You have read-only access.</span>'}
+          ${actionsHtml}
+          <span id="single-dirty" class="badge badge-warning light ms-2" style="display:none">Unsaved changes</span>
+        </div>`;
     } else {
       const body = cfg.fields.map((f) => fieldHtml(ctx, f, valOf(f))).join("");
       bodyHtml = `<div class="card"><div class="card-body" id="single-body" style="max-width:640px;">
@@ -1966,12 +1962,22 @@
     container.innerHTML = head(cfg) + bodyHtml;
     wireImageFields(container.querySelector("#single-body"));
 
-    // section navigator: smooth-scroll + active highlight
-    container.querySelectorAll("[data-setnav]").forEach((a) => a.onclick = () => {
+    // section navigator: smooth-scroll on click + scrollspy (the active pill follows as you scroll)
+    const pills = Array.from(container.querySelectorAll("[data-setnav]"));
+    const setActivePill = (ix) => pills.forEach((x) => x.classList.toggle("active", x.dataset.setnav === String(ix)));
+    pills.forEach((a) => a.onclick = () => {
       const target = container.querySelector("#setsec-" + a.dataset.setnav);
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-      container.querySelectorAll("[data-setnav]").forEach((x) => x.classList.toggle("active", x === a));
+      setActivePill(a.dataset.setnav);
     });
+    if (pills.length && "IntersectionObserver" in window) {
+      const spy = new IntersectionObserver((entries) => {
+        const vis = entries.filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (vis) setActivePill(vis.target.id.replace("setsec-", ""));
+      }, { rootMargin: "-96px 0px -60% 0px" });
+      container.querySelectorAll("[id^=setsec-]").forEach((el) => spy.observe(el));
+    }
     // dirty tracking: any edit lights the badge; save clears it
     const dirty = container.querySelector("#single-dirty");
     const markDirty = () => { if (dirty) dirty.style.display = ""; };
